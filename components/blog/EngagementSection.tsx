@@ -108,10 +108,13 @@ export default function EngagementSection({
           <Button 
             onClick={handleLike} 
             disabled={isPendingLike || !isSignedIn}
+            aria-pressed={hasLiked}
+            aria-label={hasLiked ? `Unlike post, ${optimisticLikedBy.size} likes` : `Like post, ${optimisticLikedBy.size} likes`}
+            title={!isSignedIn ? "Sign in to like this post" : isPendingLike ? "Liking post..." : undefined}
             variant="outline"
             className="flex items-center space-x-2 rounded-full px-6 py-6 border-primary/20 hover:border-primary/50"
           >
-            <Heart className={`w-5 h-5 transition-colors ${hasLiked ? "text-red-500 fill-red-500" : "text-muted-foreground"}`} />
+            <Heart aria-hidden="true" className={`w-5 h-5 transition-colors ${hasLiked ? "text-red-500 fill-red-500" : "text-muted-foreground"}`} />
             <span className="text-lg font-bold">{optimisticLikedBy.size}</span>
           </Button>
         </motion.div>
@@ -123,7 +126,7 @@ export default function EngagementSection({
       {/* COMMENTS SECTION */}
       <div>
         <div className="flex items-center space-x-2 mb-8">
-          <MessageSquare className="w-5 h-5 text-primary" />
+          <MessageSquare aria-hidden="true" className="w-5 h-5 text-primary" />
           <h3 className="text-2xl font-bold text-foreground">Comments ({comments.length})</h3>
         </div>
 
@@ -146,7 +149,7 @@ export default function EngagementSection({
               )}
             </span>
             <Button type="submit" disabled={isPendingComment || !commentText.trim()} className="rounded-xl px-6">
-              {isPendingComment && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isPendingComment && <Loader2 aria-hidden="true" className="mr-2 h-4 w-4 animate-spin" />}
               Post Comment
             </Button>
           </div>
@@ -161,7 +164,7 @@ export default function EngagementSection({
                 <img src={c.image} alt={c.name} className="w-10 h-10 rounded-full flex-shrink-0" />
               ) : (
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <User className="w-5 h-5 text-primary" />
+                  <User aria-hidden="true" className="w-5 h-5 text-primary" />
                 </div>
               )}
               <div className="flex-1 space-y-1">
@@ -179,9 +182,10 @@ export default function EngagementSection({
                       onClick={() => handleDeleteComment(c._id)}
                       disabled={deletingCommentId === c._id}
                       aria-label="Delete comment"
+                      title={deletingCommentId === c._id ? "Deleting..." : "Delete comment"}
                       className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                     >
-                      {deletingCommentId === c._id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+                      {deletingCommentId === c._id ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : <Trash2 aria-hidden="true" className="w-4 h-4" />}
                     </Button>
                   )}
                 </div>
