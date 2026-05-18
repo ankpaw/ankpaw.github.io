@@ -4,3 +4,6 @@
 ## 2026-05-15 - Improved Accessibility of Like Button
 **Learning:** State-driven icon buttons (e.g., likes, toggles) require comprehensive `aria` labels to fully describe their state and action, as screen readers will otherwise override inner text. Inner decorative icons must also be explicitly hidden using `aria-hidden="true"` to prevent redundancy or confusion. Furthermore, providing a `title` explaining why a button is disabled (e.g., when signed out) improves both standard and screen reader UX.
 **Action:** Always implement `aria-pressed`, a dynamic and comprehensive `aria-label`, and `aria-hidden="true"` on inner decorative icons for state-driven icon buttons. Ensure disabled buttons include a clear `title` to explain the block.
+## 2026-05-18 - Improved Accessibility of Dropdown Navigations
+**Learning:** Animated dropdown menus and language switchers often lack proper ARIA attributes linking the toggle button to the expanding content, as well as explicit focus states, making keyboard and screen reader navigation confusing.
+**Action:** Always implement `aria-expanded` on the toggle button, `aria-controls` matching the dropdown container's `id`, explicit `focus-visible` styling for keyboard navigation, and active state styles like `aria-pressed` where applicable (e.g., language options).
