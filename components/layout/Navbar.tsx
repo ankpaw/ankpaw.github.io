@@ -20,7 +20,9 @@ export default function Navbar() {
   const avatarRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const { data: session, status } = useSession();
-  const isAdmin = status === "authenticated" && (session?.user as { role?: string })?.role === "admin";
+  const isAdmin =
+    status === "authenticated" &&
+    (session?.user as { role?: string })?.role === "admin";
   const t = useTranslations();
   const user = session?.user;
 
@@ -57,7 +59,7 @@ export default function Navbar() {
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         scrolled
           ? "glass shadow-lg shadow-black/5 border-b border-white/[0.06]"
-          : "bg-transparent"
+          : "bg-transparent",
       )}
     >
       <div className="max-w-6xl mx-auto px-6 py-4">
@@ -79,7 +81,8 @@ export default function Navbar() {
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href || pathname.startsWith(link.href + "/");
+              const isActive =
+                pathname === link.href || pathname.startsWith(link.href + "/");
               return (
                 <Link
                   key={link.href}
@@ -88,7 +91,7 @@ export default function Navbar() {
                     "relative px-4 py-2 rounded-sm font-mono text-[11px] uppercase tracking-[0.1em] transition-all duration-200",
                     isActive
                       ? "text-primary"
-                      : "text-muted-foreground hover:text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {link.label}
@@ -96,7 +99,11 @@ export default function Navbar() {
                     <motion.span
                       layoutId="nav-indicator"
                       className="absolute inset-x-1 -bottom-px h-0.5 rounded-full bg-primary"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
+                      transition={{
+                        type: "spring",
+                        bounce: 0.2,
+                        duration: 0.4,
+                      }}
                     />
                   )}
                 </Link>
@@ -109,18 +116,18 @@ export default function Navbar() {
                   "px-3 py-1.5 rounded-sm font-mono text-[11px] uppercase tracking-[0.1em] transition-all duration-200",
                   pathname === "/admin"
                     ? "text-emerald-400 bg-emerald-500/10"
-                    : "text-emerald-400/70 hover:text-emerald-400"
+                    : "text-emerald-400/70 hover:text-emerald-400",
                 )}
               >
                 {t.nav.admin}
               </Link>
             )}
-            <a
-              href="/Ankit-Pawar.pdf"
-              target="_blank"
-              className="ml-2"
-            >
-              <Button variant="outline" size="sm" className="text-xs cursor-pointer">
+            <a href="/Ankit-Pawar.pdf" target="_blank" className="ml-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className="text-xs cursor-pointer"
+              >
                 {t.nav.resume}
               </Button>
             </a>
@@ -129,8 +136,11 @@ export default function Navbar() {
               <div className="relative ml-1" ref={avatarRef}>
                 <button
                   onClick={() => setAvatarOpen(!avatarOpen)}
-                  className="flex items-center gap-2 rounded-sm p-1 pr-3 hover:bg-muted/50 transition-colors group"
+                  className="flex items-center gap-2 rounded-sm p-1 pr-3 hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none transition-colors group"
                   aria-label="User menu"
+                  aria-expanded={avatarOpen}
+                  aria-controls="user-menu"
+                  aria-haspopup="true"
                 >
                   {user.image ? (
                     <Image
@@ -157,12 +167,17 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -8, scale: 0.96 }}
                       transition={{ duration: 0.15, ease: "easeOut" }}
+                      id="user-menu"
                       className="absolute right-0 top-full mt-2 w-52 glass border border-white/[0.08] rounded-sm shadow-xl shadow-black/20 overflow-hidden z-50"
                     >
                       {/* User info header */}
                       <div className="px-4 py-3 border-b border-white/[0.06]">
-                        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-foreground">{user.name}</p>
-                        <p className="text-[11px] text-muted-foreground/70 mt-0.5 truncate">{user.email}</p>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-foreground">
+                          {user.name}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground/70 mt-0.5 truncate">
+                          {user.email}
+                        </p>
                       </div>
                       {/* Actions */}
                       {isAdmin && (
@@ -175,7 +190,10 @@ export default function Navbar() {
                         </Link>
                       )}
                       <button
-                        onClick={() => { setAvatarOpen(false); signOut(); }}
+                        onClick={() => {
+                          setAvatarOpen(false);
+                          signOut();
+                        }}
                         className="w-full flex items-center gap-2 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
                       >
                         {t.nav.signOut}
@@ -200,14 +218,32 @@ export default function Navbar() {
           {/* Mobile Hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+            className="md:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none transition-colors"
             aria-label="Toggle navigation"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-haspopup="true"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               {mobileOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               )}
             </svg>
           </button>
@@ -221,6 +257,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: "easeInOut" }}
+              id="mobile-menu"
               className="md:hidden overflow-hidden"
             >
               <div className="mt-4 pt-4 border-t border-border flex flex-col gap-1">
@@ -233,7 +270,7 @@ export default function Navbar() {
                       "px-4 py-3 rounded-sm font-mono text-[11px] uppercase tracking-[0.1em] transition-all",
                       pathname === link.href
                         ? "text-primary bg-primary/10"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                     )}
                   >
                     {link.label}
@@ -253,7 +290,11 @@ export default function Navbar() {
                   target="_blank"
                   className="px-4 py-3 rounded-lg text-sm font-medium text-center mt-1"
                 >
-                  <Button variant="outline" size="sm" className="w-full text-xs cursor-pointer">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full text-xs cursor-pointer"
+                  >
                     {t.nav.resume}
                   </Button>
                 </a>
@@ -275,8 +316,12 @@ export default function Navbar() {
                         </div>
                       )}
                       <div>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-foreground">{user.name}</p>
-                        <p className="text-[11px] text-muted-foreground/70">{user.email}</p>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-foreground">
+                          {user.name}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground/70">
+                          {user.email}
+                        </p>
                       </div>
                     </div>
                     <Button
