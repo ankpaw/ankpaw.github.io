@@ -4,3 +4,6 @@
 ## 2026-05-15 - Improved Accessibility of Like Button
 **Learning:** State-driven icon buttons (e.g., likes, toggles) require comprehensive `aria` labels to fully describe their state and action, as screen readers will otherwise override inner text. Inner decorative icons must also be explicitly hidden using `aria-hidden="true"` to prevent redundancy or confusion. Furthermore, providing a `title` explaining why a button is disabled (e.g., when signed out) improves both standard and screen reader UX.
 **Action:** Always implement `aria-pressed`, a dynamic and comprehensive `aria-label`, and `aria-hidden="true"` on inner decorative icons for state-driven icon buttons. Ensure disabled buttons include a clear `title` to explain the block.
+## 2026-05-28 - Dropdown ARIA Roles for Selection Menus
+**Learning:** When adding ARIA to a dropdown menu where options are mutually exclusive (like a language selection menu), the correct roles are `role="menu"` for the container and `role="menuitemradio"` paired with `aria-checked` for the items. Using `role="menuitem"` with `aria-pressed` is an invalid ARIA combination.
+**Action:** Use `menuitemradio` and `aria-checked` instead of `aria-pressed` when a dropdown acts as a single-choice selection list.
