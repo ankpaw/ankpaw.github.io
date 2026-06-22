@@ -25,9 +25,12 @@ export default function LanguageSwitcher() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all duration-200 cursor-pointer"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         aria-label="Change language"
         id="language-switcher"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls="language-menu"
       >
         <svg
           className="w-4 h-4"
@@ -48,6 +51,7 @@ export default function LanguageSwitcher() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="language-menu"
             initial={{ opacity: 0, y: -4, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.95 }}
@@ -62,13 +66,16 @@ export default function LanguageSwitcher() {
                   setOpen(false);
                 }}
                 className={cn(
-                  "w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-all duration-150 cursor-pointer",
+                  "w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 -outline-offset-1",
                   locale === code
                     ? "bg-primary/10 text-primary font-medium"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                 )}
+                aria-current={locale === code ? "true" : undefined}
               >
-                <span className="text-base">{LOCALES[code as Locale].flag}</span>
+                <span className="text-base">
+                  {LOCALES[code as Locale].flag}
+                </span>
                 <span>{LOCALES[code as Locale].nativeName}</span>
                 {locale === code && (
                   <svg
@@ -105,11 +112,12 @@ export function MobileLanguageSwitcher() {
           key={code}
           onClick={() => setLocale(code as Locale)}
           className={cn(
-            "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 cursor-pointer",
+            "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
             locale === code
               ? "bg-primary/10 text-primary border border-primary/20"
-              : "text-muted-foreground hover:text-foreground hover:bg-muted/50 border border-transparent"
+              : "text-muted-foreground hover:text-foreground hover:bg-muted/50 border border-transparent",
           )}
+          aria-current={locale === code ? "true" : undefined}
         >
           <span>{LOCALES[code as Locale].flag}</span>
           <span>{LOCALES[code as Locale].nativeName}</span>
