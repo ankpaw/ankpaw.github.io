@@ -131,6 +131,9 @@ export default function Navbar() {
                   onClick={() => setAvatarOpen(!avatarOpen)}
                   className="flex items-center gap-2 rounded-sm p-1 pr-3 hover:bg-muted/50 transition-colors group"
                   aria-label="User menu"
+                  aria-expanded={avatarOpen}
+                  aria-haspopup="true"
+                  aria-controls="user-menu"
                 >
                   {user.image ? (
                     <Image
@@ -153,6 +156,7 @@ export default function Navbar() {
                 <AnimatePresence>
                   {avatarOpen && (
                     <motion.div
+                      id="user-menu"
                       initial={{ opacity: 0, y: -8, scale: 0.96 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -8, scale: 0.96 }}
@@ -202,6 +206,8 @@ export default function Navbar() {
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
             aria-label="Toggle navigation"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileOpen ? (
@@ -217,6 +223,7 @@ export default function Navbar() {
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
+              id="mobile-menu"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
