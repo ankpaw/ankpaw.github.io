@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef, useEffect, type PointerEvent } from "react";
 import { projects, flows } from "./data";
+import Arcade from "./arcade/Arcade";
 import Playground from "./Playground";
 import { mountComputer } from "./computer";
 import "./portfolio.css";
@@ -81,6 +82,8 @@ export default function Portfolio({
 }: {
   posts: { slug: string; title: string; date: string }[];
 }) {
+  const [playRequest, requestLevel] = useState<number | null>(null);
+  const [computer, showComputer] = useState(false);
   const [still, pause] = useState(true),
     [menu, setMenu] = useState(false),
     [clock, tick] = useState("--:--"),
@@ -118,6 +121,7 @@ export default function Portfolio({
         }),
       );
     function keyboard(e: KeyboardEvent) {
+      if (document.querySelector(".game[open]")) return;
       if (e.key === "Escape") setMenu(false);
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -166,7 +170,7 @@ export default function Portfolio({
   }, []);
   useEffect(() => {
     if (canvas.current) return mountComputer(canvas.current, still);
-  }, [still]);
+  }, [still, computer]);
   useEffect(() => {
     if (copied) {
       const timer = setTimeout(() => confirmCopy(false), 2000);
@@ -305,30 +309,47 @@ export default function Portfolio({
               </a>
             </div>
           </div>
-          <button
-            className="art"
-            id="launch"
-            onClick={() => open(-1)}
-            aria-label="Open portfolio terminal"
-          >
-            <Image
-              width={600}
-              height={540}
-              src="/portfolio/computer.svg"
-              alt=""
-            />
-            <canvas
-              ref={canvas}
-              id="scene"
-              width="1200"
-              height="1080"
-              hidden
-              aria-hidden="true"
-            ></canvas>
-            <small>
-              Open terminal <kbd>{shortcut}</kbd>
-            </small>
-          </button>
+          <div className="machine" id="arcade">
+            {computer ? (
+              <>
+                <button
+                  className="art"
+                  id="launch"
+                  onClick={() => open(-1)}
+                  aria-label="Open portfolio terminal"
+                >
+                  <Image
+                    width={600}
+                    height={540}
+                    src="/portfolio/computer.svg"
+                    alt=""
+                  />
+                  <canvas
+                    ref={canvas}
+                    id="scene"
+                    width="1200"
+                    height="1080"
+                    hidden
+                    aria-hidden="true"
+                  ></canvas>
+                  <small>
+                    Open terminal <kbd>{shortcut}</kbd>
+                  </small>
+                </button>
+                <button className="switch" onClick={() => showComputer(false)}>
+                  ← Back to Packet Quest
+                </button>
+              </>
+            ) : (
+              <Arcade
+                still={still}
+                terminal={() => showComputer(true)}
+                study={open}
+                request={playRequest}
+                dismiss={() => requestLevel(null)}
+              />
+            )}
+          </div>
         </div>
         <section id="work">
           <h2>
@@ -524,6 +545,16 @@ export default function Portfolio({
                 Explore this architecture ↓
               </a>
             )}
+            <button
+              className="btn gameLink"
+              onClick={() => {
+                close();
+                showComputer(false);
+                requestLevel(selected);
+              }}
+            >
+              Play level {selected + 1} · {projects[selected].name} →
+            </button>
             <button
               className="btn primary"
               onClick={() => open((selected + 1) % projects.length)}

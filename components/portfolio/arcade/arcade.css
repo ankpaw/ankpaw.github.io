@@ -1,0 +1,464 @@
+@font-face {
+  font-family: PacketPixel;
+  src: url(/portfolio/arcade.ttf);
+  font-display: swap;
+}
+.portfolio .machine {
+  min-width: 0;
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+.portfolio .machine:before {
+  content: "";
+  position: absolute;
+  inset: -15% -12%;
+  background: radial-gradient(#7393f156 1px, transparent 1px) 0 0/16px 16px;
+  mask-image: radial-gradient(ellipse, black 48%, transparent 73%);
+  z-index: -1;
+}
+.portfolio .switch {
+  font: 600 14px PortfolioManrope;
+  color: #334872;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 22px auto 0;
+}
+.portfolio .switch:hover {
+  color: #174fff;
+}
+.portfolio .arcade {
+  --shell: #101431;
+  --lemon: #ffdb54;
+  --ice: #76f7db;
+  container-type: inline-size;
+  .cabinet,
+  .game {
+    color: white;
+    background: var(--shell);
+    border: 2px solid #202c59;
+    padding: 0 12px;
+    border-radius: 21px;
+    box-shadow:
+      0 6px 0 #334899,
+      0 10px 0 #0f1942,
+      0 26px 40px #1d398233,
+      inset 0 2px 0 #546295;
+  }
+  .cabinet {
+    transform: perspective(1100px) rotateY(-4deg) rotateX(2deg) rotateZ(1deg);
+    transition: transform 0.35s;
+  }
+  .cabinet:hover {
+    transform: none;
+  }
+  button {
+    color: inherit;
+    touch-action: manipulation;
+  }
+  button:focus-visible,
+  canvas:focus-visible {
+    outline: 3px solid var(--ice);
+    outline-offset: 2px;
+  }
+  button:disabled {
+    opacity: 0.4;
+  }
+  button:not(:disabled):hover {
+    color: var(--ice);
+  }
+  .rack,
+  .rack b,
+  .rack small,
+  .gameTop,
+  .gameTop b,
+  .gameTop div,
+  .score,
+  .challenge,
+  .touch,
+  .nextGame {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .rack {
+    padding: 13px 7px;
+  }
+  .rack b,
+  .gameTop b {
+    font: 12px PacketPixel;
+    letter-spacing: 1px;
+  }
+  .rack svg,
+  .gameTop b svg {
+    width: 22px;
+    height: 22px;
+    color: var(--ice);
+  }
+  .rack small,
+  .challenge small,
+  .help {
+    font: 600 13px monospace;
+    color: #c5d3ff;
+  }
+  .rack.bottom small {
+    color: var(--lemon);
+  }
+  .cover {
+    position: relative;
+    display: block;
+    isolation: isolate;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 9px;
+    outline: 2px solid #06071a;
+    background: #3339af;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    image-rendering: pixelated;
+    aspect-ratio: 16/9;
+  }
+  .cover strong,
+  .cover em {
+    display: block;
+    font: normal 7.7cqw/1.18 PacketPixel;
+    letter-spacing: -0.38cqw;
+    color: white;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 0.9cqw #14123c;
+    text-shadow:
+      0 0.75cqw #15154c,
+      0 1.05cqw #222575;
+  }
+  .cover strong {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 14%;
+    transform: rotate(-4deg);
+  }
+  .cover em {
+    font-size: 9.3cqw;
+    color: var(--lemon);
+  }
+  .cover b,
+  .gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: var(--lemon);
+    color: #141630;
+    border-radius: 9px;
+    border: 2px solid #101330;
+    padding: 12px 20px;
+    box-shadow:
+      inset 0 3px #fff697,
+      0 3px #d5742b,
+      0 5px #11142e;
+    font-weight: 800;
+  }
+  .cover b {
+    position: absolute;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: clamp(13px, 3cqw, 18px);
+    padding: 1.9cqw 4cqw;
+  }
+  .cover:active b,
+  .gold:active {
+    margin-bottom: -2px;
+    box-shadow: inset 0 3px #edab34;
+  }
+  .cover:hover b,
+  button.gold:hover {
+    color: #0c1432;
+    background: #fff1a2;
+  }
+  .levels {
+    display: flex;
+    gap: 6px;
+  }
+  .levels button,
+  .gameTop button,
+  .bonus button:not(.gold),
+  .touch button:not(.gold),
+  .challenge button {
+    border: 1px solid #4b588b;
+    background: #212a51;
+    padding: 8px;
+    border-radius: 7px;
+    font: 600 13px monospace;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .levels button {
+    padding: 8px 10px;
+  }
+  .levels button.cleared,
+  .challenge button[aria-pressed="true"] {
+    color: var(--ice);
+    border-color: #37a699;
+  }
+  .levels button[aria-current="true"] {
+    background: #4961f5;
+    color: white;
+    border-color: #b6c6ff;
+  }
+  .game {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(95vw, 900px, calc(148dvh - 290px));
+    min-width: min(95vw, 510px);
+    max-height: 96dvh;
+    overflow: auto;
+    padding: 0 16px 14px;
+    box-shadow: 0 16px 95px #01051f77;
+    overscroll-behavior: contain;
+    text-align: left;
+  }
+  .game::backdrop {
+    background: #050722db;
+    backdrop-filter: blur(7px);
+  }
+  .gameTop {
+    padding: 12px 0;
+  }
+  .gameTop button {
+    width: 34px;
+    height: 34px;
+  }
+  .score {
+    background: #070d24;
+    padding: 12px 14px;
+    border-radius: 9px 9px 0 0;
+    font: 600 14px monospace;
+  }
+  .score i {
+    font: normal 17px Arial;
+    color: #ff7184;
+    letter-spacing: 2px;
+  }
+  .score strong {
+    color: var(--lemon);
+    margin: 0 10px;
+  }
+  .field {
+    position: relative;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    touch-action: none;
+  }
+  .shield,
+  .victory {
+    position: absolute;
+    inset: 0;
+    background: #08082bba;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
+    font-size: 14px;
+  }
+  .shield h3,
+  .victory h3 {
+    font: clamp(15px, 2vw, 24px) / 1.3 PacketPixel;
+    color: white;
+  }
+  .medal {
+    font-size: 36px;
+    color: var(--lemon);
+    letter-spacing: 8px;
+  }
+  .tips,
+  .bonus {
+    font-size: 15px;
+    padding: 14px 2px;
+    line-height: 1.6;
+  }
+  .tips div,
+  .bonus p {
+    color: #c7d0ee;
+    font-size: 14px;
+    margin: 4px 0;
+  }
+  .bonus > div {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 9px 0;
+  }
+  .bonus button:not(.gold) {
+    font: 600 14px PortfolioManrope;
+  }
+  .challenge {
+    border-bottom: 1px solid #313b61;
+    padding-bottom: 10px;
+  }
+  .help {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .touch {
+    display: none;
+  }
+  .game .bottom {
+    padding-inline: 0;
+  }
+  @container (max-width:410px) {
+    .cabinet {
+      padding: 0 7px;
+      transform: none;
+    }
+    .rack:not(.game .rack) {
+      padding: 10px 4px;
+    }
+    .rack b {
+      font-size: 10px;
+    }
+    .rack small {
+      font-size: 11px;
+    }
+    .levels {
+      gap: 4px;
+    }
+    .levels button {
+      padding: 7px 6px;
+    }
+  }
+  @media (pointer: coarse), (max-width: 760px) {
+    .touch {
+      display: flex;
+      justify-content: flex-start;
+      margin: 12px auto;
+      touch-action: none;
+      user-select: none;
+    }
+    .touch button:not(.gold) {
+      width: 23%;
+      height: 49px;
+    }
+    .touch .gold {
+      margin-left: auto;
+    }
+    .touch button:active {
+      background: #4762fe;
+    }
+    .touch svg {
+      width: 24px;
+      height: 24px;
+    }
+    .game {
+      padding: 0 8px 10px;
+      width: 97vw;
+      max-height: 98dvh;
+    }
+    .gameTop b {
+      font-size: 10px;
+    }
+    .score {
+      font-size: 11px;
+      gap: 2px;
+      padding: 9px 5px;
+    }
+    .score strong {
+      margin: 0 3px;
+    }
+    .score i {
+      font-size: 13px;
+    }
+    .tips,
+    .tips div,
+    .challenge small {
+      font-size: 12px;
+    }
+    .rack.bottom {
+      flex-wrap: wrap;
+    }
+    .victory,
+    .shield {
+      gap: 9px;
+    }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    .game[open] {
+      width: min(96vw, 760px);
+    }
+    .gameTop {
+      padding: 4px;
+    }
+    .field {
+      width: min(100%, calc(160dvh - 115px));
+      margin: auto;
+    }
+    .score {
+      padding: 4px 10px;
+    }
+    .touch {
+      position: absolute;
+      top: 90px;
+      left: 4px;
+      right: 4px;
+      bottom: auto;
+      display: grid;
+      grid-template-columns: 50px 1fr 50px;
+      pointer-events: none;
+      gap: 3px;
+    }
+    .touch button:not(.gold),
+    .touch .gold {
+      width: 50px;
+      pointer-events: auto;
+      padding: 4px;
+      min-height: 46px;
+    }
+    .touch button:nth-child(2) {
+      grid-row: 2;
+      grid-column: 1;
+    }
+    .touch .gold {
+      grid-column: 3;
+      grid-row: 1/3;
+      font-size: 0;
+      gap: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio:not(.still) .cover strong {
+    animation: title-float 3.2s ease-in-out infinite;
+  }
+  @keyframes title-float {
+    50% {
+      transform: rotate(-2deg) translateY(-5%);
+    }
+  }
+}
+.portfolio .gameLink {
+  margin-bottom: 12px;
+}
+.portfolio .game .challenge button {
+  white-space: nowrap;
+}
+.portfolio .arcade .game .bonus {
+  padding-bottom: 0;
+}
+.portfolio .arcade .game:has(.victory) .field {
+  max-height: 33dvh;
+  overflow: hidden;
+}
+.portfolio .arcade .game:has(.victory) .field canvas {
+  object-fit: cover;
+  max-height: 33dvh;
+}
