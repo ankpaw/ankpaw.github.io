@@ -7,6 +7,7 @@ import Arcade from "./arcade/Arcade";
 import Playground from "./Playground";
 import { mountComputer } from "./computer";
 import "./portfolio.css";
+import World from "./world/World";
 
 const commands = [
   ["Work", "#work"],
@@ -77,7 +78,32 @@ function resetTilt(e: PointerEvent<HTMLButtonElement>) {
   for (const v of ["--rx", "--ry", "--mx", "--my"])
     e.currentTarget.style.removeProperty(v);
 }
-export default function Portfolio({
+type Props = { posts: { slug: string; title: string; date: string }[] };
+export default function Portfolio({ posts }: Props) {
+  const [classic, change] = useState(false);
+  useEffect(() => {
+    const hash = () =>
+      change(
+        [
+          "#classic",
+          "#work",
+          "#experience",
+          "#writing",
+          "#playground",
+          "#contact",
+          "#top",
+        ].includes(location.hash),
+      );
+    const frame = requestAnimationFrame(hash);
+    window.addEventListener("hashchange", hash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", hash);
+    };
+  }, []);
+  return classic ? <Classic posts={posts} /> : <World posts={posts} />;
+}
+function Classic({
   posts,
 }: {
   posts: { slug: string; title: string; date: string }[];
@@ -223,7 +249,7 @@ export default function Portfolio({
       </svg>
       <header>
         <div className="wrap bar">
-          <a className="brand" href="#top">
+          <a className="brand" href="#world" title="Return to the village">
             <Image height={30} src="/portfolio/mark.svg" width="45" alt="" />
             Ankit Pawar
           </a>
@@ -232,6 +258,7 @@ export default function Portfolio({
             className={menu ? "show" : ""}
             onClick={() => setMenu(false)}
           >
+            <a href="#world">Village</a>
             <a href="#work">Work</a>
             <a href="#playground">Playground</a>
             <a href="#experience">Experience</a>

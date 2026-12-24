@@ -1,0 +1,517 @@
+.portfolio.adventure {
+  --hud: #1b2442;
+  --edge: #0e142b;
+  --sun: #ffdc75;
+  --paper: #fff9e6;
+  height: 100dvh;
+  overflow: hidden;
+  background: #205d50;
+  .overworld {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .land {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    display: block;
+    cursor: crosshair;
+    outline: none;
+  }
+  .arcade > .cabinet,
+  .arcade > .switch {
+    display: none;
+  }
+  .panel,
+  .pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: var(--hud);
+    border: 2px solid var(--edge);
+    border-radius: 12px;
+    color: var(--paper);
+    box-shadow:
+      inset 0 0 0 2px #485472,
+      0 3px 0 var(--edge),
+      0 7px 12px #12253a42;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+    transition: background 0.12s;
+  }
+  button.panel:hover,
+  a.panel:hover,
+  .pin:hover,
+  .pin.local {
+    color: var(--sun);
+    background: #334568;
+  }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    z-index: 1;
+    font-size: clamp(12px, min(1.27vw, 1.95vh), 19px);
+    letter-spacing: -0.025em;
+    gap: 7px;
+    padding: 0.38em 0.85em 0.44em;
+    white-space: nowrap;
+    border-radius: 8px;
+    box-shadow:
+      inset 0 0 0 1px #556283,
+      0 2px 0 var(--edge),
+      0 5px 7px #15342655;
+  }
+  .pin:before {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    background: var(--hud);
+    border-right: 2px solid var(--edge);
+    border-bottom: 2px solid var(--edge);
+  }
+  .pin:after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    width: var(--wide);
+    height: var(--hit);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .pin svg,
+  .quest svg {
+    color: var(--sun);
+    width: 1.1em;
+    height: 1.1em;
+    stroke-width: 2.4;
+  }
+  .pin:hover,
+  .pin:focus-visible,
+  .pin.local {
+    transform: translate(-50%, -110%);
+  }
+  .west,
+  .east,
+  .bottomHud,
+  .mapButton,
+  .return {
+    position: absolute;
+    z-index: 3;
+  }
+  .west,
+  .east {
+    top: clamp(12px, 2.2vh, 26px);
+    display: flex;
+    gap: 12px;
+  }
+  .west {
+    left: 2vw;
+    flex-direction: column;
+    align-items: flex-start;
+    pointer-events: none;
+  }
+  .west > * {
+    pointer-events: auto;
+  }
+  .east {
+    right: 2vw;
+  }
+  .identity {
+    text-align: left;
+    padding: 9px 16px 9px 9px;
+    gap: 13px;
+  }
+  .identity canvas {
+    width: 52px;
+    height: 52px;
+    image-rendering: pixelated;
+    background: #77bdf2;
+    border: 2px solid var(--edge);
+    border-radius: 8px;
+  }
+  .identity h1 {
+    font: 800 21px/1.2 PortfolioManrope;
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+  .identity small {
+    display: block;
+    color: #bdd4f8;
+    margin-top: 4px;
+    font: 600 13px PortfolioManrope;
+  }
+  .quest {
+    padding: 8px 14px;
+    gap: 7px;
+    font: bold 14px monospace;
+  }
+  .quest svg:first-child {
+    fill: #ed9233;
+  }
+  .quest i {
+    height: 16px;
+    width: 1px;
+    background: #576386;
+    margin: 0 4px;
+  }
+  .goldButton {
+    background: #ffcf55;
+    color: #332239;
+    box-shadow:
+      inset 0 0 0 2px #ffed96,
+      0 3px 0 #764738,
+      0 6px 0 var(--edge);
+  }
+  button.goldButton:hover {
+    background: #ffe282;
+    color: #211831;
+  }
+  .bottomHud {
+    bottom: 3vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+  .instructions {
+    padding: 13px 20px;
+    gap: 20px;
+    cursor: default;
+  }
+  .instructions b,
+  .back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .instructions i {
+    color: #c6d3ef;
+    font-style: normal;
+    font-weight: 600;
+  }
+  .instructions .tap {
+    display: none;
+  }
+  .instructions svg {
+    color: #faf1cb;
+  }
+  kbd {
+    color: var(--edge);
+    font-weight: 800;
+    padding: 3px 7px;
+    background: var(--paper);
+  }
+  .treasure {
+    color: var(--sun);
+    font-size: 14px;
+  }
+  .mapButton {
+    bottom: 3vh;
+    right: 2vw;
+  }
+  .interact {
+    font-size: 17px;
+  }
+  .return {
+    bottom: 3vh;
+    left: 2vw;
+  }
+  .story {
+    width: min(94vw, 580px);
+    max-height: 86dvh;
+    padding: 5px;
+    border: 3px solid var(--edge);
+    background: #586581;
+    border-radius: 17px;
+    overflow-y: auto;
+    box-shadow: 0 6px 0 #0a162d;
+  }
+  .story::backdrop {
+    background: #08192994;
+    backdrop-filter: blur(3px);
+  }
+  .sheet {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 24px;
+    color: var(--edge);
+  }
+  .stripe {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--hud);
+    color: white;
+    margin: -24px -24px 24px;
+    padding: 12px 18px;
+    border-radius: 9px 9px 0 0;
+    text-transform: uppercase;
+    font: bold 14px monospace;
+    letter-spacing: 1.1px;
+  }
+  .stripe button {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: #3a496f;
+    color: white;
+  }
+  .story h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 0 0 18px;
+  }
+  .story p {
+    margin: 13px 0 18px;
+    color: #3b445e;
+    font-weight: 500;
+  }
+  .story strong {
+    color: #415384;
+  }
+  .story .directory,
+  .links {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    margin: 16px 0;
+  }
+  .directory button,
+  .go,
+  .links a,
+  .links button,
+  .storyLink {
+    color: #162444;
+    text-align: left;
+    background: #fffef8;
+    border-radius: 8px;
+    border: 2px solid #252b48;
+    box-shadow: 0 3px #252b48;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 800;
+    padding: 13px;
+    font-size: 15px;
+  }
+  .go {
+    background: #ffd766;
+  }
+  .links a,
+  .links button,
+  .storyLink {
+    border: 1px solid #bcb594;
+    box-shadow: none;
+  }
+  .directory button:hover,
+  .go:hover,
+  .links :is(a, button):hover,
+  .storyLink:hover {
+    background: #ffe399;
+    color: var(--edge);
+  }
+  .storyLink {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+  }
+  .back {
+    margin-top: 24px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .meter {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr auto;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  progress {
+    width: 100%;
+    accent-color: #168554;
+  }
+  .lab {
+    width: min(96vw, 1040px);
+  }
+  #playground {
+    padding: 0;
+    border: 0;
+  }
+  :focus-visible:not(.land) {
+    outline: 3px solid #ffa93c;
+    outline-offset: 3px;
+  }
+  @media (max-width: 1100px), (max-height: 730px) {
+    .return b {
+      display: none;
+    }
+    .identity {
+      padding: 6px 12px 6px 7px;
+      gap: 8px;
+    }
+    .identity canvas {
+      width: 38px;
+      height: 38px;
+    }
+    .identity h1 {
+      font-size: 17px;
+    }
+    .identity small {
+      font-size: 11px;
+      margin-top: 2px;
+    }
+    .west {
+      gap: 8px;
+    }
+    .quest {
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+    .instructions,
+    .east .panel,
+    .mapButton,
+    .return {
+      font-size: 13px;
+      padding: 10px 13px;
+    }
+  }
+  @media (max-width: 810px), (pointer: coarse), (max-height: 520px) {
+    .instructions b {
+      display: none;
+    }
+    .instructions b.tap {
+      display: flex;
+    }
+    .east {
+      gap: 6px;
+    }
+    .east b,
+    .mapButton b {
+      display: none;
+    }
+    .east .panel,
+    .mapButton,
+    .return {
+      padding: 10px;
+    }
+    .instructions {
+      padding: 11px 14px;
+    }
+    .pin {
+      padding: 5px 9px;
+      font-size: 13px;
+    }
+    .east .resumeLink {
+      display: none;
+    }
+    .return {
+      font-size: 0;
+      gap: 0;
+    }
+    .sheet {
+      padding: 16px;
+    }
+    .stripe {
+      margin: -16px -16px 17px;
+    }
+    .links,
+    .story .directory {
+      gap: 7px;
+    }
+    .directory button,
+    .links button,
+    .links a {
+      font-size: 13px;
+      padding: 10px 7px;
+    }
+    .bottomHud,
+    .return,
+    .mapButton {
+      bottom: max(16px, env(safe-area-inset-bottom));
+    }
+    .interact {
+      font-size: 14px;
+      padding: 8px;
+    }
+    .quest {
+      position: fixed;
+      left: 10px;
+      bottom: 74px;
+    }
+    .west,
+    .east {
+      top: max(10px, env(safe-area-inset-top));
+    }
+  }
+  @media (max-height: 520px) {
+    .west,
+    .east {
+      top: 5px;
+    }
+    .quest {
+      display: none;
+    }
+    .identity canvas {
+      width: 26px;
+      height: 26px;
+    }
+    .identity h1 {
+      font-size: 14px;
+    }
+    .identity small {
+      display: none;
+    }
+    .pin {
+      font-size: 11px;
+      padding: 3px 6px;
+    }
+    .instructions {
+      font-size: 11px;
+      padding: 7px;
+    }
+    .bottomHud,
+    .return,
+    .mapButton {
+      bottom: 8px;
+    }
+  }
+}
+.portfolio.adventure .edge:not([hidden]) {
+  display: flex;
+  position: absolute;
+  top: 45%;
+  z-index: 2;
+  padding: 7px 10px;
+  font-size: 12px;
+  background: #182442de;
+}
+.portfolio.adventure .edge[hidden] {
+  display: none;
+}
+.portfolio.adventure .edge0 {
+  left: 0;
+  border-radius: 0 8px 8px 0;
+}
+.portfolio.adventure .edge1 {
+  right: 0;
+  border-radius: 8px 0 0 8px;
+}
+@media (max-height: 520px) {
+  .portfolio.adventure .identity h1 {
+    display: none;
+  }
+}
