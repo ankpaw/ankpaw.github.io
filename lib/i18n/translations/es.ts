@@ -12,17 +12,17 @@ const es: Translations = {
     admin: "Admin",
   },
   home: {
-    overline: "ARQUITECTO UI",
+    overline: "Desarrollador full stack",
     greeting: "Hola, mi nombre es",
     name: "Ankit Pawar",
-    tagline: "Arquitecto la capa frontend.",
-    bio: "Arquitecto UI con más de 8 años de experiencia diseñando sistemas micro-frontend escalables, definiendo estándares de ingeniería frontend y entregando interfaces de producción que gestionan decisiones financieras reales. Actualmente liderando la arquitectura frontend en Hub — reinventando el modelo operativo de los servicios financieros.",
+    tagline: "Principal Software Engineer · OSTTRA",
+    bio: "Desde noviembre de 2026 soy Principal Software Engineer en OSTTRA. Desarrollo software financiero y herramientas de IA.",
     hubLink: "",
     getInTouch: "Contáctame",
     readBlog: "Leer el Blog",
   },
   about: {
-    overline: "ARQUITECTO UI — TRAYECTORIA PROFESIONAL",
+    overline: "Desarrollador full stack · 2017–2026",
     title: "Construyendo sistemas, ",
     titleHighlight: "moldeando experiencias.",
     subtitle: "8 años diseñando interfaces a escala — desde algoritmos competitivos hasta plataformas en producción.",
@@ -58,8 +58,8 @@ const es: Translations = {
       present: {
         year: "Hoy",
         badge: "PRESENTE",
-        title: "Acumulando conocimiento en oficio",
-        content: "Ocho años entre startups, scale-ups y empresas Fortune 500. El hilo conductor: construir sistemas que los humanos realmente usan — desde algoritmos competitivos hasta plataformas financieras.",
+        title: "Principal Software Engineer · OSTTRA",
+        content: "Desde noviembre de 2026 soy Principal Software Engineer en OSTTRA. Desarrollo software financiero y herramientas de IA.",
         tags: ["diseño de sistemas", "design systems", "arquitectura frontend"]
       }
     },
@@ -78,12 +78,25 @@ const es: Translations = {
     current: "Actual",
     jobs: [
       {
+        id: "osttra",
+        company: "OSTTRA",
+        designation: "Principal Software Engineer",
+        location: "Gurugram",
+        startDate: "Nov 2026",
+        endDate: null,
+        link: "https://osttra.com",
+        logo: "",
+        shortDescription: "Desde noviembre de 2026 soy Principal Software Engineer en OSTTRA. Desarrollo software financiero y herramientas de IA.",
+        details: [],
+        skills: ["React", "TypeScript", "Java", "C#", "Azure"]
+      },
+      {
         id: "hub-lead",
         company: "HUB",
-        designation: "Ingeniero de Software Principal / Arquitecto UI",
+        designation: "Lead Software Engineer",
         location: "Gurugram",
-        startDate: "Ago 2022",
-        endDate: null,
+        startDate: "Dic 2024",
+        endDate: "Nov 2026",
         link: "https://hub.com",
         logo: "/images/companies/hub.png",
         shortDescription: "Promovido a líder técnico de facto de frontend para la organización. Arquitecté sistemas micro-frontend escalables y trabajé directamente con el CTO, CPO y Jefe de Producto.",
@@ -104,10 +117,10 @@ const es: Translations = {
         designation: "Ingeniero de Software Senior (Frontend)",
         location: "Gurugram",
         startDate: "Ago 2022",
-        endDate: "2023",
+        endDate: "Dic 2024",
         link: "https://hub.com",
         logo: "/images/companies/hub.png",
-        shortDescription: "Primera contratación de frontend. Construí la plataforma Trade Connect desde cero, estableciendo arquitectura, cultura de pruebas y fundamentos DevOps.",
+        shortDescription: "Fui el primer desarrollador frontend de HUB y establecí las prácticas de pruebas y despliegue de Trade Connect.",
         details: [
           "Lideré el desarrollo UI de Trade Connect desde cero, alcanzando 80% de cobertura de pruebas",
           "Creé POCs para tecnologías emergentes incluyendo Microsoft CCF",
@@ -134,7 +147,7 @@ const es: Translations = {
       {
         id: "meddo",
         company: "Meddo Health",
-        designation: "Líder de Equipo – Desarrollo Frontend",
+        designation: "Senior Software Developer → Frontend Team Lead",
         location: "Gurugram",
         startDate: "Nov 2020",
         endDate: "Feb 2022",
@@ -207,7 +220,7 @@ const es: Translations = {
     sendMessage: "Enviar mensaje",
   },
   footer: {
-    role: "Arquitecto UI",
+    role: "Desarrollador full stack",
   },
 };
 

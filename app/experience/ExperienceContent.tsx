@@ -82,13 +82,13 @@ export default function ExperienceContent() {
                         {/* Logo & Role Array */}
                         <div className="flex items-start gap-5 flex-1 min-w-0">
                           <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl border border-border/50 bg-white flex items-center justify-center flex-shrink-0 shadow-sm overflow-hidden p-2.5">
-                            <Image
+                            {exp.logo ? <Image
                               src={exp.logo}
                               alt={`${exp.company} logo`}
                               width={48}
                               height={48}
                               className="object-contain w-full h-full"
-                            />
+                            /> : <span aria-hidden="true" className="font-bold text-blue-700">{exp.company[0]}</span>}
                           </div>
                           
                           <div className="flex flex-col flex-1 min-w-0 mt-0.5">

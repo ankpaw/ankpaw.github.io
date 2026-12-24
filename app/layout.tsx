@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import SiteFrame from "@/components/layout/SiteFrame";
 import Providers from "@/components/Providers";
 
 const inter = Inter({
@@ -25,23 +24,23 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Ankit Pawar — Software Developer",
+    default: "Ankit Pawar — Full Stack Developer",
     template: "%s | Ankit Pawar",
   },
   description:
-    "Ankit Pawar is a software engineer who specializes in building web applications that are responsive, intuitive and can scale without hassles.",
-  metadataBase: new URL("https://ankpaw.github.io"),
+    "Ankit Pawar, Principal Software Engineer at OSTTRA. Explore full stack fintech projects, AI tools and interactive architecture simulations.",
+  metadataBase: new URL("https://ankpaw.vercel.app"),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ankpaw.github.io",
+    url: "https://ankpaw.vercel.app",
     siteName: "Ankit Pawar",
-    title: "Ankit Pawar — Software Developer",
+    title: "Ankit Pawar — Full Stack Developer",
     description:
-      "Ankit Pawar is a software engineer who specializes in building web applications that are responsive, intuitive and can scale without hassles.",
+      "Ankit Pawar, Principal Software Engineer at OSTTRA. Explore full stack fintech projects, AI tools and interactive architecture simulations.",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/portfolio/mark.svg",
     apple: "/apple-touch-icon.png",
   },
 };
@@ -52,12 +51,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable} ${playfair.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`dark ${inter.variable} ${jetbrainsMono.variable} ${playfair.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen flex flex-col">
         <Providers>
-          <Navbar />
-          <main className="flex-1 pt-20">{children}</main>
-          <Footer />
+          <SiteFrame>{children}</SiteFrame>
         </Providers>
       </body>
     </html>

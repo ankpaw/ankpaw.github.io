@@ -12,17 +12,17 @@ const hi: Translations = {
     admin: "एडमिन",
   },
   home: {
-    overline: "UI आर्किटेक्ट",
+    overline: "फुल स्टैक डेवलपर",
     greeting: "नमस्ते, मेरा नाम है",
     name: "अंकित पवार",
-    tagline: "मैं फ्रंटएंड की नींव रखता हूँ।",
-    bio: "8+ वर्षों के अनुभव के साथ एक UI आर्किटेक्ट — स्केलेबल माइक्रो-फ्रंटएंड सिस्टम डिज़ाइन करने, फ्रंट-एंड इंजीनियरिंग मानक तय करने, और ऐसे प्रोडक्शन इंटरफेस बनाने में जो असली वित्तीय निर्णयों को संभालते हैं। वर्तमान में Hub में फ्रंट-एंड आर्किटेक्चर का नेतृत्व कर रहा हूँ — वित्तीय सेवाओं के ऑपरेटिंग मॉडल को नए सिरे से गढ़ रहे हैं।",
+    tagline: "Principal Software Engineer · OSTTRA",
+    bio: "नवंबर 2026 से मैं OSTTRA में प्रिंसिपल सॉफ्टवेयर इंजीनियर हूँ। मैं वित्तीय सॉफ्टवेयर और एआई टूल्स बनाता हूँ।",
     hubLink: "",
     getInTouch: "संपर्क करें",
     readBlog: "ब्लॉग पढ़ें",
   },
   about: {
-    overline: "UI आर्किटेक्ट — करियर टाइमलाइन",
+    overline: "फुल स्टैक डेवलपर · 2017–2026",
     title: "सिस्टम बनाना, ",
     titleHighlight: "अनुभव गढ़ना।",
     subtitle: "8 साल — प्रतिस्पर्धी एल्गोरिदम से लेकर प्रोडक्शन प्लेटफॉर्म तक, बड़े पैमाने पर इंटरफेस तैयार करना।",
@@ -58,8 +58,8 @@ const hi: Translations = {
       present: {
         year: "अभी",
         badge: "वर्तमान",
-        title: "अनुभव को हुनर में बदलना",
-        content: "स्टार्टअप, स्केल-अप और Fortune 500 — आठ साल का सफर। एक धागा जो सबको जोड़ता है: ऐसे सिस्टम बनाना जो लोग सच में इस्तेमाल करें। अगला पड़ाव — जटिलता और स्पष्टता के बीच आर्किटेक्चर।",
+        title: "Principal Software Engineer · OSTTRA",
+        content: "नवंबर 2026 से मैं OSTTRA में प्रिंसिपल सॉफ्टवेयर इंजीनियर हूँ। मैं वित्तीय सॉफ्टवेयर और एआई टूल्स बनाता हूँ।",
         tags: ["सिस्टम डिज़ाइन", "डिज़ाइन सिस्टम", "फ्रंटएंड आर्किटेक्चर"]
       }
     },
@@ -78,12 +78,25 @@ const hi: Translations = {
     current: "वर्तमान",
     jobs: [
       {
+        id: "osttra",
+        company: "OSTTRA",
+        designation: "Principal Software Engineer",
+        location: "Gurugram",
+        startDate: "नवंबर 2026",
+        endDate: null,
+        link: "https://osttra.com",
+        logo: "",
+        shortDescription: "नवंबर 2026 से मैं OSTTRA में प्रिंसिपल सॉफ्टवेयर इंजीनियर हूँ। मैं वित्तीय सॉफ्टवेयर और एआई टूल्स बनाता हूँ।",
+        details: [],
+        skills: ["React", "TypeScript", "Java", "C#", "Azure"]
+      },
+      {
         id: "hub-lead",
         company: "HUB",
-        designation: "लीड सॉफ्टवेयर इंजीनियर / UI आर्किटेक्ट",
+        designation: "Lead Software Engineer",
         location: "गुरुग्राम",
-        startDate: "अगस्त 2022",
-        endDate: null,
+        startDate: "दिसंबर 2024",
+        endDate: "नवंबर 2026",
         link: "https://hub.com",
         logo: "/images/companies/hub.png",
         shortDescription: "पूरे ऑर्गनाइज़ेशन के डी-फैक्टो फ्रंट-एंड टेक लीड बने। स्केलेबल माइक्रो-फ्रंटएंड सिस्टम डिज़ाइन किए, इंजीनियरिंग मानक तय किए, और CTO, CPO व Head of Product के साथ मिलकर तकनीक को बिज़नेस लक्ष्यों से जोड़ा।",
@@ -104,10 +117,10 @@ const hi: Translations = {
         designation: "सीनियर सॉफ्टवेयर इंजीनियर (फ्रंटएंड)",
         location: "गुरुग्राम",
         startDate: "अगस्त 2022",
-        endDate: "2023",
+        endDate: "दिसंबर 2024",
         link: "https://hub.com",
         logo: "/images/companies/hub.png",
-        shortDescription: "पहले फ्रंट-एंड हायर के रूप में शामिल हुए और Trade Connect प्लेटफॉर्म को ज़ीरो से बनाया — आर्किटेक्चर, टेस्टिंग कल्चर और DevOps की नींव रखी, UI आर्किटेक्ट बनने से पहले।",
+        shortDescription: "HUB में पहले फ्रंटएंड इंजीनियर के रूप में मैंने Trade Connect के लिए टेस्टिंग और डिलीवरी की प्रक्रियाएँ स्थापित कीं।",
         details: [
           "Trade Connect का UI ज़ीरो से बनाया — React Testing Library और Jest से 80% टेस्ट कवरेज हासिल किया",
           "Microsoft CCF सहित नई तकनीकों के POC बनाए और आर्किटेक्चरल सिफारिशें प्रस्तुत कीं",
@@ -134,7 +147,7 @@ const hi: Translations = {
       {
         id: "meddo",
         company: "Meddo Health",
-        designation: "टीम लीड – फ्रंटएंड डेवलपमेंट",
+        designation: "Senior Software Developer → Frontend Team Lead",
         location: "गुरुग्राम",
         startDate: "नवंबर 2020",
         endDate: "फरवरी 2022",
@@ -204,7 +217,7 @@ const hi: Translations = {
     sendMessage: "संदेश भेजें",
   },
   footer: {
-    role: "UI आर्किटेक्ट",
+    role: "फुल स्टैक डेवलपर",
   },
 };
 

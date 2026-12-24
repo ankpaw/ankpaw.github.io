@@ -99,17 +99,17 @@ const en: Translations = {
     admin: "Admin",
   },
   home: {
-    overline: "UI ARCHITECT",
+    overline: "Full Stack Developer",
     greeting: "Hello, my name is",
     name: "Ankit Pawar",
-    tagline: "I architect the frontend layer.",
-    bio: "Results-driven UI Architect with 8+ years designing scalable micro-frontend systems, defining front-end engineering standards, and shipping production interfaces that handle real financial decisions. Currently leading front-end architecture at Hub — reinventing the financial services operating model.",
+    tagline: "Principal Software Engineer · OSTTRA",
+    bio: "I joined OSTTRA as a Principal Software Engineer in November 2026. I build financial software and AI tools across the stack.",
     hubLink: "",
     getInTouch: "Get In Touch",
     readBlog: "Read My Blog",
   },
   about: {
-    overline: "UI Architect — Career Timeline",
+    overline: "Full Stack Developer · 2017–2026",
     title: "Building systems, ",
     titleHighlight: "shaping experiences.",
     subtitle: "8 years of crafting interfaces at scale — from competitive algorithms to production platforms.",
@@ -145,8 +145,8 @@ const en: Translations = {
       present: {
         year: "Now",
         badge: "PRESENT",
-        title: "Compounding knowledge into craft",
-        content: "Eight years across startups, scale-ups, and Fortune 500 companies. The through-line: building systems that humans actually use — from competitive algorithms to financial platforms. The next chapter is architecture at the intersection of complexity and clarity.",
+        title: "Principal Software Engineer · OSTTRA",
+        content: "I joined OSTTRA as a Principal Software Engineer in November 2026. I build financial software and AI tools across the stack.",
         tags: ["system design", "design systems", "frontend architecture"]
       }
     },
@@ -165,12 +165,25 @@ const en: Translations = {
     current: "Current",
     jobs: [
       {
+        id: "osttra",
+        company: "OSTTRA",
+        designation: "Principal Software Engineer",
+        location: "Gurugram",
+        startDate: "Nov 2026",
+        endDate: null,
+        link: "https://osttra.com",
+        logo: "",
+        shortDescription: "I joined OSTTRA as a Principal Software Engineer in November 2026. I build financial software and AI tools across the stack.",
+        details: [],
+        skills: ["React", "TypeScript", "Java", "C#", "Azure"]
+      },
+      {
         id: "hub-lead",
         company: "HUB",
-        designation: "Lead Software Engineer / UI Architect",
+        designation: "Lead Software Engineer",
         location: "Gurugram",
-        startDate: "Aug 2022",
-        endDate: null,
+        startDate: "Dec 2024",
+        endDate: "Nov 2026",
         link: "https://hub.com",
         logo: "/images/companies/hub.png",
         shortDescription: "Promoted to de-facto front-end technical lead for the org. Architected scalable micro-frontend systems, defined engineering standards, and worked directly with CTO, CPO, and Head of Product to align technical initiatives with business outcomes.",
@@ -191,10 +204,10 @@ const en: Translations = {
         designation: "Senior Software Engineer (Frontend)",
         location: "Gurugram",
         startDate: "Aug 2022",
-        endDate: "2023",
+        endDate: "Dec 2024",
         link: "https://hub.com",
         logo: "/images/companies/hub.png",
-        shortDescription: "Joined as the first front-end hire and built the Trade Connect platform from scratch — establishing architecture, testing culture, and DevOps foundations before being promoted to UI Architect.",
+        shortDescription: "I joined HUB as its first frontend engineer and established testing and delivery practices for Trade Connect.",
         details: [
           "Led UI development for Trade Connect from zero, achieving 80% test coverage with React Testing Library and Jest",
           "Created POCs for emerging technologies including Microsoft CCF, evaluating feasibility and presenting architectural recommendations",
@@ -221,7 +234,7 @@ const en: Translations = {
       {
         id: "meddo",
         company: "Meddo Health",
-        designation: "Team Lead – Frontend Development",
+        designation: "Senior Software Developer → Frontend Team Lead",
         location: "Gurugram",
         startDate: "Nov 2020",
         endDate: "Feb 2022",
@@ -293,7 +306,7 @@ const en: Translations = {
     sendMessage: "Send Message",
   },
   footer: {
-    role: "Software Developer",
+    role: "Full Stack Developer",
   },
 };
 
