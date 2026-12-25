@@ -17,9 +17,8 @@
   .land {
     width: 100%;
     height: 100%;
-    image-rendering: pixelated;
     display: block;
-    cursor: crosshair;
+    cursor: grab;
     outline: none;
   }
   .arcade > .cabinet,
@@ -80,15 +79,6 @@
     border-right: 2px solid var(--edge);
     border-bottom: 2px solid var(--edge);
   }
-  .pin:after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    width: var(--wide);
-    height: var(--hit);
-    left: 50%;
-    transform: translateX(-50%);
-  }
   .pin svg,
   .quest svg {
     color: var(--sun);
@@ -135,7 +125,6 @@
   .identity canvas {
     width: 52px;
     height: 52px;
-    image-rendering: pixelated;
     background: #77bdf2;
     border: 2px solid var(--edge);
     border-radius: 8px;
@@ -490,28 +479,129 @@
     }
   }
 }
-.portfolio.adventure .edge:not([hidden]) {
-  display: flex;
-  position: absolute;
-  top: 45%;
-  z-index: 2;
-  padding: 7px 10px;
-  font-size: 12px;
-  background: #182442de;
-}
-.portfolio.adventure .edge[hidden] {
-  display: none;
-}
-.portfolio.adventure .edge0 {
-  left: 0;
-  border-radius: 0 8px 8px 0;
-}
-.portfolio.adventure .edge1 {
-  right: 0;
-  border-radius: 8px 0 0 8px;
-}
 @media (max-height: 520px) {
   .portfolio.adventure .identity h1 {
+    display: none;
+  }
+}
+.portfolio.adventure {
+  .land:active {
+    cursor: grabbing;
+  }
+  .pin,
+  .panel {
+    font-family: PortfolioManrope, sans-serif;
+    border: 1px solid #ffffff42;
+    background: #15243bea;
+    box-shadow: 0 4px 16px #0f203438;
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+  }
+  .pin {
+    display: none;
+    font-size: 15px;
+    border-radius: 24px;
+    padding: 9px 16px;
+  }
+  .pin:before {
+    border: none;
+    background: #17263e;
+  }
+  .monogram {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    background: #ffcf60;
+    color: #172740;
+    border-radius: 12px;
+    font: bold 19px PortfolioManrope;
+    letter-spacing: -1px;
+  }
+  .goldButton {
+    background: #ffda71;
+    color: #1d263b;
+  }
+  .instructions {
+    font-size: 14px;
+  }
+  .overworld {
+    animation: arrive 0.32s ease-out;
+  }
+  @media (max-width: 960px) {
+    .instructions b {
+      display: none;
+    }
+    .instructions b.tap {
+      display: flex;
+    }
+    .pin {
+      padding: 6px 9px;
+      font-size: 12px;
+    }
+    .instructions {
+      font-size: 12px;
+    }
+    .monogram {
+      width: 30px;
+      height: 30px;
+      font-size: 14px;
+    }
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.portfolio.adventure .stick {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .portfolio.adventure {
+    .stick {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      left: 17px;
+      bottom: 88px;
+      width: 90px;
+      height: 90px;
+      touch-action: none;
+      border-radius: 50%;
+      background: #0b18354a;
+      border: 2px solid #fff9;
+      z-index: 3;
+    }
+    .stick span {
+      display: block;
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      background: #fff9e7ed;
+      box-shadow: 0 3px 7px #1726393d;
+    }
+    .quest {
+      bottom: auto;
+      top: 81px;
+      left: 10px;
+    }
+    .instructions {
+      font-size: 11px;
+      padding: 10px;
+    }
+    .interact {
+      font-size: 12px;
+      gap: 4px;
+    }
+  }
+}
+@media (max-width: 369px) {
+  .portfolio.adventure .instructions .tap svg,
+  .portfolio.adventure .interact kbd {
     display: none;
   }
 }

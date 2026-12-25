@@ -1,5 +1,12 @@
 export type Point = { x: number; y: number };
-export type Room = "village" | "projects" | "experience" | "skills";
+export type Room =
+  | "village"
+  | "projects"
+  | "experience"
+  | "skills"
+  | "writing"
+  | "arcade"
+  | "contact";
 export const locations = [
   "Projects",
   "Experience",
@@ -8,18 +15,28 @@ export const locations = [
   "Arcade",
   "Contact",
 ];
-export const rooms: Room[] = ["projects", "experience", "skills"];
+export const rooms: Room[] = [
+  "projects",
+  "experience",
+  "skills",
+  "writing",
+  "arcade",
+  "contact",
+];
 export const spawn = { x: 316, y: 208 };
 export const gems = [
   { x: 56, y: 188 },
   { x: 224, y: 132 },
   { x: 380, y: 264 },
-  { x: 472, y: 336 },
+  { x: 564, y: 284 },
   { x: 584, y: 192 },
   { x: 204, y: 324 },
 ];
 export const labels = {
   village: locations,
+  writing: ["Reading desk"],
+  arcade: ["Packet Quest", "Architecture lab"],
+  contact: ["Mailbox", "About Ankit"],
   projects: [
     "Stage",
     "Reporting",
@@ -39,10 +56,26 @@ export const labels = {
   skills: ["Frontend", "Backend", "Data", "Cloud", "AI tooling", "Testing"],
 };
 function makeSites(room: Room) {
+  const many = labels[room].length === 6;
   return labels[room].map((name, i) => ({
     name,
-    x: (room === "village" ? [132, 316, 508] : [156, 316, 476])[i % 3],
-    y: i < 3 ? 152 : 312,
+    x:
+      room === "village"
+        ? [132, 316, 508][i % 3]
+        : many
+          ? [188, 316, 444, 156, 216, 476][i]
+          : room === "writing"
+            ? 316
+            : 244 + i * 144,
+    y:
+      room === "village"
+        ? i < 3
+          ? 120
+          : 300
+        : many
+          ? [132, 132, 132, 216, 292, 252][i]
+          : 152,
+    facing: room === "village" && i >= 3 ? -1 : 1,
   }));
 }
 const destinations = {
@@ -50,6 +83,9 @@ const destinations = {
   projects: makeSites("projects"),
   experience: makeSites("experience"),
   skills: makeSites("skills"),
+  writing: makeSites("writing"),
+  arcade: makeSites("arcade"),
+  contact: makeSites("contact"),
 };
 export function sites(room: Room) {
   return destinations[room];
@@ -64,14 +100,17 @@ export function canWalk(room: Room, x: number, y: number) {
   } else if (x < 92 || x > 540 || y < 104 || y > 348) return false;
   for (const p of sites(room))
     if (
-      Math.abs(x - p.x) < (room === "village" ? 51 : 39) &&
-      y >= p.y - (room === "village" ? 64 : 52) &&
-      y < p.y + 5
+      Math.abs(x - p.x) < (room === "village" ? 54 : 30) &&
+      (y - p.y) * p.facing >= -(room === "village" ? 80 : 38) &&
+      (y - p.y) * p.facing < (room === "village" ? 8 : 10)
     )
       return false;
   return true;
 }
-export const door = (p: Point) => ({ x: p.x, y: p.y + 16 });
+export const door = (p: Point & { facing?: number }) => ({
+  x: p.x,
+  y: p.y + 20 * (p.facing ?? 1),
+});
 export const distance = (a: Point, b: Point) =>
   Math.hypot(a.x - b.x, a.y - b.y);
 // Breadth-first search over 4-pixel cells. Clicks on blocked terrain resolve to the nearest reachable cell.

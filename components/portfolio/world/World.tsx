@@ -25,7 +25,7 @@ import {
 import { projects, flows } from "../data";
 import Playground from "../Playground";
 import Arcade from "../arcade/Arcade";
-import { avatar } from "./art";
+
 import { type Room, door, sites, spawn, labels, rooms } from "./map";
 import { runWorld, type View } from "./walk";
 import { jobs, skills } from "./info";
@@ -34,6 +34,9 @@ import "./world.css";
 const icons = [Code2, BriefcaseBusiness, Wrench, BookOpen, Gamepad2, Mail];
 const names = {
   village: "Port Ankit",
+  writing: "Library",
+  arcade: "Arcade",
+  contact: "Post office",
   projects: "Project lab",
   experience: "Career hall",
   skills: "Skill workshop",
@@ -57,7 +60,6 @@ export default function World({
   posts: { title: string; date: string; slug: string }[];
 }) {
   const canvas = useRef<HTMLCanvasElement>(null),
-    face = useRef<HTMLCanvasElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
   const app = useRef<ReturnType<typeof runWorld> | null>(null);
   const view = useRef<View>({ found: 0, night: false, still: false });
@@ -95,30 +97,24 @@ export default function World({
   }
   function travel(i: number) {
     close();
-    if (i < 0 || (i < 3 && rooms[i] !== room)) nearby(-1);
+    if (i < 0 || rooms[i] !== room) nearby(-1);
     if (i < 0) {
       const index = rooms.indexOf(room);
       initial.current = index < 0 ? spawn : door(sites("village")[index]);
       setRoom("village");
       return;
     }
-    if (i < 3) {
-      visit(i);
-      initial.current = spawn;
-      setRoom(rooms[i]);
-    } else if (i === 3) {
-      visit(3);
-      show("writing");
-    } else if (i === 4) {
-      visit(4);
-      arcade(0);
-    } else {
-      visit(5);
-      show("contact");
-    }
+    visit(i);
+    initial.current = { x: 316, y: 316 };
+    setRoom(rooms[i]);
   }
   function openStation(i: number) {
     if (room === "village" || i < 0) travel(i);
+    else if (room === "arcade") {
+      if (i === 0) launch(0);
+      else show("playground");
+    } else if (room === "contact") show(i ? "profile" : "contact");
+    else if (room === "writing") show("writing");
     else {
       visit(6 + rooms.indexOf(room) * 6 + i);
       show(room, i);
@@ -148,8 +144,6 @@ export default function World({
     }
   });
   useEffect(() => {
-    const ctx = face.current?.getContext("2d");
-    if (ctx) avatar(ctx, 13, 24, "down", 0, 0, true);
     const saved = matchMedia("(prefers-reduced-motion:reduce)");
     view.current.still = saved.matches;
     let prev = 0;
@@ -230,21 +224,25 @@ export default function World({
           className="land"
           ref={canvas}
           tabIndex={0}
-          aria-label="Move with arrow keys or WASD. Press E near a building or station. Click to walk. M opens the menu."
+          aria-label="Move with arrow keys or WASD. Press E near a building or station. Click to walk. Drag to look around. M opens the menu."
         />
         {spots.map(({ name }, i) => {
           const Icon =
-            room === "village"
-              ? icons[i]
-              : room === "projects"
-                ? Code2
-                : room === "skills"
-                  ? Wrench
-                  : BriefcaseBusiness;
-          const seen = !!(
-            visited &
-            (1 << (room === "village" ? i : 6 + rooms.indexOf(room) * 6 + i))
-          );
+            rooms.indexOf(room) >= 3
+              ? icons[rooms.indexOf(room)]
+              : room === "village"
+                ? icons[i]
+                : room === "projects"
+                  ? Code2
+                  : room === "skills"
+                    ? Wrench
+                    : BriefcaseBusiness;
+          const seen =
+            rooms.indexOf(room) < 3 &&
+            !!(
+              visited &
+              (1 << (room === "village" ? i : 6 + rooms.indexOf(room) * 6 + i))
+            );
           return (
             <button
               key={i}
@@ -257,23 +255,16 @@ export default function World({
             </button>
           );
         })}
-        {[0, 1].map((i) => (
-          <button
-            key={i}
-            hidden
-            className={"edge panel edge" + i}
-            onClick={(e) =>
-              app.current?.go(Number(e.currentTarget.dataset.index))
-            }
-          />
-        ))}
+        <div className="stick" aria-hidden="true">
+          <span />
+        </div>
         <div className="west">
           <button
             className="identity panel"
             onClick={() => show("profile")}
             aria-label="About Ankit Pawar"
           >
-            <canvas width="26" height="26" ref={face} />
+            <span className="monogram">AP</span>
             <div>
               <h1>Ankit Pawar</h1>
               <small>Full Stack Developer</small>
@@ -331,7 +322,7 @@ export default function World({
               onClick={() => app.current?.interact()}
             >
               <kbd>E</kbd> {room === "village" ? "Enter" : "Inspect"}{" "}
-              {spots[near].name}
+              {spots[near]?.name}
               <ChevronRight />
             </button>
           ) : (
@@ -340,18 +331,22 @@ export default function World({
                 <Keyboard /> WASD / ↑↓←→ <i>Move</i>
               </b>
               <b>
-                <MousePointer2 /> Click to walk
+                <MousePointer2 /> Click to walk · Drag to look
               </b>
               <b>
                 <kbd>E</kbd> Interact
               </b>
               <b className="tap">
-                <Footprints /> Tap to walk or enter
+                <Footprints /> Tap to walk · Drag to look
               </b>
             </div>
           )}
         </div>
-        <button className="panel mapButton" onClick={() => show("map")}>
+        <button
+          aria-label="Map"
+          className="panel mapButton"
+          onClick={() => show("map")}
+        >
           <MapIcon /> <b>Map</b>
         </button>
       </main>
@@ -456,7 +451,9 @@ export default function World({
               <p>
                 Use WASD or arrow keys to move, Shift to run and E to interact.
                 Press Esc to leave a room or M for the menu. On touchscreens,
-                tap where you want to go.
+                use the thumbstick or tap where you want to go. Drag to look
+                around, scroll to zoom or press F to face forward. Q and R
+                rotate the camera.
               </p>
             </>
           )}
