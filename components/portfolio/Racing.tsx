@@ -4,8 +4,9 @@ import {
   ArrowDown,
   ArrowUpRight,
   ArrowUp,
-  ArrowLeft,
   ArrowRight,
+  Mountain,
+  MapPin,
   Plus,
   Minus,
   X,
@@ -16,15 +17,16 @@ import { jobs, skills } from "./world/info";
 import { labels } from "./world/map";
 import Playground from "./Playground";
 import "./racing.css";
+import Outside from "./Outside";
 
 const nav = [
   ["Work", "grid"],
   ["Career", "career"],
   ["Playground", "lab"],
-  ["Writing", "notes"],
+  ["Outside", "outside"],
   ["Contact", "connect"],
 ];
-const paint = ["Volt", "Glacier", "Flare"];
+
 const types = [
   "AI tooling",
   "Investment data",
@@ -35,19 +37,9 @@ const types = [
 ];
 function Mark() {
   return (
-    <svg
-      width="76"
-      height="44"
-      viewBox="0 0 106 54"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path
-        d="M0 50 44 4h14l-2 46H42l1-10H26L16 50zm36-21h8l1-10z"
-        fillRule="evenodd"
-      />
-      <path d="M63 4h33c10 0 12 7 7 16l-4 7c-3 6-8 9-16 9H72l-1 14H59l2-26h24l5-8H62z" />
-    </svg>
+    <span className="summit">
+      <Mountain size={35} /> AP
+    </span>
   );
 }
 const num = (n: number) => String(n + 1).padStart(2, "0");
@@ -56,8 +48,7 @@ export default function Racing({
 }: {
   posts: { slug: string; title: string; date: string }[];
 }) {
-  const [color, setColor] = useState(0),
-    [work, select] = useState(0),
+  const [work, select] = useState(0),
     [job, setJob] = useState(0),
     [skill, setSkill] = useState(0),
     [lab, simulate] = useState({ index: 0, run: 0 });
@@ -66,16 +57,6 @@ export default function Racing({
     hero = useRef<HTMLElement>(null);
   const project = projects[work];
   useEffect(() => {
-    const el = hero.current!;
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    function scroll() {
-      if (!mq.matches)
-        el.style.setProperty(
-          "--drift",
-          Math.min(scrollY, innerHeight) * 0.23 + "px",
-        );
-    }
-    scroll();
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
@@ -89,41 +70,39 @@ export default function Racing({
     document
       .querySelectorAll(".race .reveal")
       .forEach((node) => observer.observe(node));
+
+    const head = hero.current!,
+      root = head.parentElement!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    function scroll() {
+      head.style.setProperty(
+        "--sky",
+        reduced.matches ? "0px" : Math.min(scrollY, innerHeight) * 0.16 + "px",
+      );
+      root.style.setProperty(
+        "--progress",
+        String(
+          scrollY /
+            Math.max(1, document.documentElement.scrollHeight - innerHeight),
+        ),
+      );
+    }
+    scroll();
     window.addEventListener("scroll", scroll, { passive: true });
     return () => {
-      observer.disconnect();
       window.removeEventListener("scroll", scroll);
+      observer.disconnect();
     };
   }, []);
-  function change(n: number) {
-    setColor((n + 3) % 3);
-  }
   function inspect(i: number) {
     select(i);
     detail.current?.showModal();
     if (detail.current) detail.current.scrollTop = 0;
   }
   return (
-    <div className={"race paint" + color}>
-      <header
-        id="home"
-        ref={hero}
-        onPointerMove={(e) => {
-          if (e.pointerType === "mouse") {
-            e.currentTarget.style.setProperty(
-              "--dx",
-              (e.clientX / innerWidth - 0.5) * 20 + "px",
-            );
-            e.currentTarget.style.setProperty(
-              "--dy",
-              (e.clientY / innerHeight - 0.5) * 13 + "px",
-            );
-          }
-        }}
-      >
-        <div className="photo">
-          <div className="visor" />
-        </div>
+    <div className="race routes">
+      <header id="home" ref={hero}>
+        <div className="horizon" aria-hidden="true" />
         <div className="navline">
           <a href="#home" aria-label="Ankit Pawar home" className="ap">
             <Mark />
@@ -161,26 +140,14 @@ export default function Racing({
           </a>
         </div>
         <div className="telemetry">
-          <a href="#grid" className="micro">
-            <span className="speed" /> Scroll to explore
+          <a href="#outside" className="micro">
+            <Mountain size={20} />
+            Beyond the screen <ArrowDown size={15} />
           </a>
-          <div className="livery">
-            <button
-              aria-label="Previous helmet design"
-              onClick={() => change(color - 1)}
-            >
-              <ArrowLeft />
-            </button>
-            <span aria-live="polite" className="micro">
-              <em>{num(color)}</em> / 03 &nbsp; {paint[color]}
-            </span>
-            <button
-              aria-label="Next helmet design"
-              onClick={() => change(color + 1)}
-            >
-              <ArrowRight />
-            </button>
-          </div>
+          <span className="micro">
+            <MapPin size={16} />
+            Gurugram, India
+          </span>
         </div>
       </header>
       <dialog ref={menu} className="pitmenu" aria-label="Navigation">
@@ -190,13 +157,15 @@ export default function Racing({
             <X />
           </button>
         </div>
-        {[...nav, ["3D World", "world"]].map(([name, id], i) => (
-          <a key={id} href={"#" + id} onClick={() => menu.current?.close()}>
-            <small className="micro">{num(i)}</small>
-            {name}
-            <ArrowUpRight />
-          </a>
-        ))}
+        {[...nav, ["Writing", "notes"], ["3D World", "world"]].map(
+          ([name, id], i) => (
+            <a key={id} href={"#" + id} onClick={() => menu.current?.close()}>
+              <small className="micro">{num(i)}</small>
+              {name}
+              <ArrowUpRight />
+            </a>
+          ),
+        )}
         <a href="/Ankit-Pawar.pdf" target="_blank" rel="noreferrer">
           Résumé
           <ArrowUpRight />
@@ -206,14 +175,15 @@ export default function Racing({
         <section className="intro reveal">
           <div className="micro">
             <span className="slashes" />
-            Gurugram, India
+            01 / At work
           </div>
           <div>
-            <h2>Behind the build</h2>
+            <h2>From UI to API</h2>
             <p>
-              I’m Ankit, a Principal Software Engineer at OSTTRA. I build
-              financial software and tools that help teams turn an idea into a
-              working demo.
+              I’m a Principal Software Engineer at OSTTRA. I work across the
+              stack, from the APIs that move financial data to the screens where
+              people check it. At HUB, I also built a tool that lets sales teams
+              create demo apps in plain English.
             </p>
             <a href="#career" className="under">
               My career <ArrowDown />
@@ -342,6 +312,7 @@ export default function Racing({
         <div id="lab" className="portfolio">
           <Playground key={lab.run} initial={lab.index} />
         </div>
+        <Outside />
         <section id="notes" className="reveal">
           <h2>Writing</h2>
           {posts.map((post) => (

@@ -1,0 +1,428 @@
+.race.routes {
+  --black: #061a2b;
+  --acid: #ff723e;
+  --paper: #fff3d9;
+  background: var(--black);
+  color: var(--paper);
+  isolation: isolate;
+  &:after {
+    content: "";
+    position: fixed;
+    z-index: 15;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--acid);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--progress, 0));
+    pointer-events: none;
+  }
+  #home {
+    background: var(--black);
+    color: var(--paper);
+  }
+  .horizon {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, #03172d9e 0%, transparent 57%),
+      linear-gradient(0deg, #05172b 0%, transparent 19%),
+      url(/portfolio/routes.webp) 62% center/cover no-repeat;
+    transform: translateY(var(--sky, 0px));
+    animation: trailhead 1.8s cubic-bezier(0.17, 0.73, 0.24, 1);
+  }
+  .summit {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font:
+      400 28px APAnton,
+      sans-serif;
+    color: var(--paper);
+    letter-spacing: 0.02em;
+  }
+  .summit svg {
+    width: 35px;
+    color: var(--acid);
+  }
+  .ap,
+  h1 {
+    transform: none;
+  }
+  h1 {
+    font-size: min(13.6vw, 20.6svh);
+    letter-spacing: -0.015em;
+  }
+  .actions button {
+    background: var(--paper);
+  }
+  .actions a,
+  nav {
+    background: #061a2bde;
+    color: var(--paper);
+  }
+  .actions a {
+    padding: 12px 18px;
+  }
+  .actions button:hover,
+  .mainbtn:hover {
+    background: #ffdb9f;
+  }
+  .mainbtn {
+    background: var(--acid);
+    color: var(--black);
+  }
+  .telemetry {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .telemetry .micro {
+    display: flex;
+  }
+  .telemetry svg,
+  .entry .micro:before {
+    color: var(--acid);
+  }
+  .entry .micro:before {
+    content: "</>";
+    font: bold 17px monospace;
+  }
+  .entry .slashes {
+    display: none;
+  }
+  .intro,
+  #stack {
+    background: var(--paper);
+    color: var(--black);
+  }
+  .intro .slashes,
+  .slashes {
+    background: var(--acid);
+    border-radius: 50%;
+    transform: none;
+    width: 11px;
+    height: 11px;
+  }
+  #career,
+  dialog {
+    background: #0f3041;
+  }
+  #career > div:first-child {
+    position: sticky;
+    top: 8vh;
+    align-self: start;
+  }
+  #lab {
+    --blue: #a93912;
+    --ink: #061a2b;
+    background: #f2e7d0;
+  }
+  .lineup button:hover,
+  .article:hover {
+    padding-left: 2vw;
+  }
+  .worldlink {
+    color: #071a2b;
+  }
+  .chapter {
+    display: grid;
+    grid-template-columns: 45% 49%;
+    gap: 6%;
+    align-items: center;
+    min-height: 76svh;
+    padding: 6vw var(--pad);
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter h2 {
+    font-size: clamp(48px, 7.45vw, 144px);
+    margin: 0.3em 0;
+  }
+  .chapter p {
+    max-width: 33ch;
+    font-size: clamp(17px, 1.7vw, 28px);
+    line-height: 1.45;
+  }
+  .chapter > svg,
+  .turn > svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .track,
+  .contour {
+    stroke: var(--acid);
+    stroke-width: 5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .track {
+    stroke-dasharray: 1;
+    stroke-dashoffset: var(--distance, 1);
+  }
+  .pinpoint,
+  .ball {
+    fill: var(--paper);
+    stroke: #ff6629;
+    stroke-width: 6;
+  }
+  .traceCode rect {
+    fill: var(--black);
+    stroke: var(--paper);
+    stroke-width: 2;
+  }
+  .traceCode text {
+    font: 700 22px monospace;
+    fill: var(--paper);
+  }
+  .traceCode {
+    background: var(--black);
+  }
+  .trail {
+    color: var(--black);
+    background: var(--paper);
+  }
+  .trail .under:hover {
+    color: #aa3900;
+  }
+  .trail svg {
+    clip-path: inset(-15% -16%);
+  }
+  .contour {
+    stroke-width: 1.5;
+    stroke: #2e616c;
+    opacity: 0.44;
+    transform-origin: center;
+  }
+  .trail .track {
+    stroke: #f65521;
+    animation: traceSwitch 0.9s ease-out;
+  }
+  .court {
+    background: #104d57;
+  }
+  .court .ball {
+    fill: #fff75b;
+    stroke: #eaff5e;
+  }
+  .court .track {
+    stroke-width: 3;
+  }
+  .rideScroll {
+    height: 170svh;
+    min-height: 890px;
+  }
+  .ride {
+    height: 100svh;
+    min-height: 560px;
+    position: sticky;
+    top: 0;
+    background: radial-gradient(
+      ellipse at 74% 45%,
+      #3c5360,
+      #0b2535 47%,
+      #061a2b 80%
+    );
+  }
+  .turn {
+    position: relative;
+    width: 100%;
+    height: min(49vw, 75svh);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .turn > svg {
+    position: absolute;
+    inset: 15% 0 auto;
+    opacity: 0.7;
+  }
+  .helmetRig {
+    width: min(55vw, 76svh);
+    aspect-ratio: 1;
+    position: relative;
+    pointer-events: none;
+  }
+  .helmetRig canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .turntable {
+    position: absolute;
+    inset: 12% 1%;
+    border-radius: 48%;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .turntable:active {
+    cursor: grabbing;
+  }
+  .helmetTools,
+  .swatches,
+  .helmetTools span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .helmetTools {
+    position: absolute;
+    top: 96%;
+    white-space: nowrap;
+  }
+  .helmetTools button,
+  .swatches button {
+    padding: 9px 15px;
+    border: 1px solid #fff6;
+    border-radius: 32px;
+  }
+  .swatches {
+    margin-top: 30px;
+  }
+  .swatches button[aria-pressed="true"],
+  .helmetTools button:hover {
+    background: var(--paper);
+    color: var(--black);
+  }
+  .turn:not(.inGear) .helmetTools,
+  .turn:not(.inGear) .turntable {
+    display: none;
+  }
+  .turn:not(.inGear) .helmetRig {
+    background: url(/portfolio/helmet.webp) 82% center/cover;
+    border-radius: 50%;
+  }
+  @media (max-width: 1000px) {
+    #career > div:first-child {
+      position: static;
+    }
+    .chapter {
+      padding-block: 75px;
+      min-height: auto;
+    }
+    .ride {
+      min-height: 580px;
+    }
+    .helmetTools,
+    .swatches {
+      font-size: 12px;
+      gap: 7px;
+    }
+    .helmetTools button,
+    .swatches button {
+      padding: 8px 11px;
+    }
+  }
+  @media (max-aspect-ratio: 11/10) {
+    .horizon {
+      background:
+        linear-gradient(0deg, #061a2b 19%, transparent 68%),
+        url(/portfolio/routes.webp) 78% top/auto 80% no-repeat;
+    }
+    h1 {
+      font-size: min(20vw, 14svh);
+    }
+    .entry {
+      padding-bottom: 0;
+    }
+    .summit {
+      text-shadow: 0 1px 5px #032035;
+    }
+    .ap {
+      background: #061a2bcc;
+      border-radius: 12px;
+      padding: 4px 10px;
+    }
+  }
+  @media (max-width: 700px) {
+    .horizon {
+      background:
+        linear-gradient(0deg, #061a2b 28%, transparent 57%),
+        url(/portfolio/routes.webp) 76% top/auto 67% no-repeat;
+    }
+    .telemetry .micro {
+      font-size: 9px;
+      gap: 6px;
+    }
+    .telemetry .micro svg {
+      width: 15px;
+    }
+    .actions {
+      gap: 9px;
+    }
+    .actions a {
+      padding: 10px 13px;
+    }
+    .summit {
+      font-size: 21px;
+      gap: 5px;
+    }
+    .summit svg {
+      width: 25px;
+    }
+    .chapter {
+      grid-template-columns: 100%;
+      gap: 40px;
+      padding-block: 60px;
+    }
+    .chapter h2 {
+      font-size: 13vw;
+    }
+    .ride {
+      min-height: 640px;
+      gap: 5px;
+      align-content: center;
+      padding-top: 30px;
+    }
+    .rideScroll {
+      min-height: 845px;
+    }
+    .turn {
+      height: min(85vw, 46svh);
+    }
+    .helmetRig {
+      width: min(108vw, 52svh);
+    }
+    .helmetTools {
+      top: 94%;
+    }
+    .swatches {
+      margin-top: 20px;
+    }
+    .chapter p {
+      max-width: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rideScroll {
+      height: auto;
+      min-height: 0;
+    }
+    .ride {
+      position: relative;
+      height: auto;
+    }
+    .track {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+@keyframes trailhead {
+  from {
+    scale: 1.1;
+    opacity: 0.35;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes traceSwitch {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
