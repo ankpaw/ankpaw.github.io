@@ -675,15 +675,79 @@
     height: 100%;
     object-fit: cover;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .print img {
-      animation: revealPrint 0.48s ease-out;
-    }
+
+  .fieldReel.pinField {
+    height: 215svh;
   }
+  .pinField .field {
+    position: sticky;
+  }
+  .fieldReel .field {
+    padding-block: clamp(24px, 5svh, 68px);
+  }
+  .strip {
+    min-width: 0;
+  }
+  .print {
+    position: relative;
+  }
+  .print img,
+  .print canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .fieldControls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .fieldControls button {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 68px;
+  }
+  .fieldControls input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    appearance: none;
+    cursor: ew-resize;
+    background: linear-gradient(
+        to right,
+        #ff632c var(--played),
+        currentColor var(--played)
+      )
+      center/100% 3px no-repeat;
+    color: inherit;
+    margin: 0;
+  }
+  .fieldControls input::-webkit-slider-thumb {
+    appearance: none;
+    background: currentColor;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+  }
+  .fieldControls input::-moz-range-thumb {
+    background: currentColor;
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+  }
+
   .court {
     grid-template-columns: 58% 36%;
   }
-  .court .print {
+  .court .strip {
     grid-column: 1;
     grid-row: 1;
   }
@@ -735,7 +799,7 @@
     .field h2 {
       font-size: 13vw;
     }
-    .court .print {
+    .court .strip {
       grid-row: auto;
     }
     .places button {
@@ -759,16 +823,6 @@
       height: auto;
       min-height: 0;
     }
-  }
-}
-@keyframes revealPrint {
-  from {
-    opacity: 0.25;
-    clip-path: inset(0 8% 0 0);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0);
   }
 }
 .portfolio #playground {
