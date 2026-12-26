@@ -391,8 +391,8 @@ export default function World({
                 <button onClick={motion}>
                   {still ? "Enable motion" : "Reduce motion"}
                 </button>
-                <a href="#classic" onClick={close}>
-                  Classic portfolio ↗
+                <a href="#home" onClick={close}>
+                  Main portfolio ↗
                 </a>
                 <a href="/Ankit-Pawar.pdf" target="_blank">
                   Résumé ↗

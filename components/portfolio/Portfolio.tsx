@@ -8,6 +8,7 @@ import Playground from "./Playground";
 import { mountComputer } from "./computer";
 import "./portfolio.css";
 import World from "./world/World";
+import Racing from "./Racing";
 
 const commands = [
   ["Work", "#work"],
@@ -80,7 +81,7 @@ function resetTilt(e: PointerEvent<HTMLButtonElement>) {
 }
 type Props = { posts: { slug: string; title: string; date: string }[] };
 export default function Portfolio({ posts }: Props) {
-  const [classic, change] = useState(false);
+  const [mode, change] = useState("race");
   useEffect(() => {
     const hash = () =>
       change(
@@ -92,7 +93,11 @@ export default function Portfolio({ posts }: Props) {
           "#playground",
           "#contact",
           "#top",
-        ].includes(location.hash),
+        ].includes(location.hash)
+          ? "classic"
+          : location.hash === "#world"
+            ? "world"
+            : "race",
       );
     const frame = requestAnimationFrame(hash);
     window.addEventListener("hashchange", hash);
@@ -101,7 +106,21 @@ export default function Portfolio({ posts }: Props) {
       window.removeEventListener("hashchange", hash);
     };
   }, []);
-  return classic ? <Classic posts={posts} /> : <World posts={posts} />;
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const anchor = document.getElementById(location.hash.slice(1));
+      if (anchor) anchor.scrollIntoView({ behavior: "instant" });
+      else window.scrollTo({ top: 0, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [mode]);
+  return mode === "classic" ? (
+    <Classic posts={posts} />
+  ) : mode === "world" ? (
+    <World posts={posts} />
+  ) : (
+    <Racing posts={posts} />
+  );
 }
 function Classic({
   posts,
