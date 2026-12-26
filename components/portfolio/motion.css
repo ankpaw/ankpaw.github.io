@@ -485,3 +485,450 @@
     }
   }
 }
+.race.routes {
+  .firm {
+    display: inline-block;
+    vertical-align: middle;
+    width: 116px;
+    height: 40px;
+    margin-right: 15px;
+    border-radius: 8px;
+    background: #092232 center / 78% auto no-repeat;
+  }
+  .firm1 {
+    width: 188px;
+    background-size: 92% auto;
+  }
+  .firm2 {
+    background-size: 62px auto;
+  }
+  .firm3 {
+    width: 40px;
+    background-size: cover;
+  }
+  .firm4 {
+    background-color: white;
+    width: 152px;
+  }
+  .job button > span {
+    flex: 1;
+    min-width: 0;
+  }
+  .job small {
+    display: inline-block;
+    margin-block: 8px;
+  }
+  .skillDuo {
+    display: grid;
+    grid-template-columns: 1fr 40%;
+    align-items: center;
+    gap: 5%;
+    margin-top: 30px;
+  }
+  .scope {
+    background:
+      radial-gradient(#ffffff15 1px, transparent 1px) 0 0/17px 17px,
+      #061a2b;
+    border-radius: 20px;
+    color: var(--paper);
+    margin: 0;
+    overflow: hidden;
+  }
+  .scope figcaption {
+    padding: 20px 22px 0;
+    font: 700 13px PortfolioManrope;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .scope > svg {
+    width: 100%;
+  }
+  .scope text {
+    text-anchor: middle;
+    font: 600 14px monospace;
+    fill: #fff3d9;
+  }
+  @media (max-width: 850px) {
+    .skillDuo {
+      grid-template-columns: 100%;
+      gap: 28px;
+    }
+    .job small {
+      display: block;
+    }
+    .scope {
+      max-width: 520px;
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .packet {
+      animation: travelAP 3.2s infinite linear;
+    }
+    .popPart,
+    .growBar {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: placeAP 4s infinite both;
+    }
+    .plotLine {
+      stroke-dasharray: 1;
+      animation: inkAP 3.5s infinite both;
+    }
+    .scanner {
+      animation: scanAP 3s infinite;
+    }
+    .liftBox {
+      animation: liftAP 3s infinite;
+    }
+  }
+}
+@keyframes travelAP {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(309px);
+  }
+}
+@keyframes placeAP {
+  0%,
+  100% {
+    transform: translateY(10px) scaleY(0.1);
+    opacity: 0;
+  }
+  20%,
+  85% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes inkAP {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  50%,
+  90% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes scanAP {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(68px);
+  }
+  45%,
+  83% {
+    transform: translateY(34px);
+  }
+}
+@keyframes liftAP {
+  0%,
+  100% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  25%,
+  75% {
+    transform: none;
+    opacity: 1;
+  }
+  92% {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+}
+.race.routes {
+  .postcard {
+    margin: 0;
+    transform: rotate(2deg);
+    padding: 13px;
+    background: #fffaf0;
+    box-shadow:
+      0 16px 32px #0a1b3026,
+      0 0 0 1px #061a2b19;
+    color: #061a2b;
+    animation: ap-rise 0.65s both;
+  }
+  .postcard svg {
+    width: 100%;
+    display: block;
+    clip-path: none;
+  }
+  .postcard figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 15px 4px 3px;
+    font-size: clamp(12px, 1vw, 18px);
+  }
+  .postcard strong {
+    font: 400 clamp(21px, 2.2vw, 36px) APAnton;
+    text-transform: uppercase;
+  }
+  .places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .places button {
+    border: 1px solid;
+    border-radius: 30px;
+    font-size: 14px;
+    padding: 11px 16px;
+  }
+  .places [aria-pressed="true"] {
+    background: #071d2d;
+    color: #fff3d9;
+  }
+  .bikePoster {
+    background: #fac785;
+  }
+  .bikePoster .postcard {
+    transform: rotate(-2deg);
+  }
+  .ride {
+    height: auto;
+    min-height: 100svh;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .player {
+      animation: readyAP 2.4s ease-in-out infinite alternate;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .postcard,
+    .trail .track {
+      animation: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .rideScroll {
+      min-height: 1020px;
+    }
+    .places button {
+      padding: 10px 13px;
+      font-size: 13px;
+    }
+    .postcard {
+      padding: 8px;
+    }
+    .postcard figcaption {
+      padding: 10px 2px 3px;
+    }
+  }
+}
+@keyframes readyAP {
+  to {
+    transform: translateY(-14px) rotate(25deg);
+  }
+}
+.portfolio #playground {
+  .labModes {
+    display: flex;
+    gap: 4px;
+    background: #061a2b13;
+    width: max-content;
+    max-width: 100%;
+    border-radius: 30px;
+    padding: 5px;
+    margin-top: 24px;
+  }
+  .labModes button,
+  .switchAP,
+  .testAP {
+    padding: 12px 16px;
+    border-radius: 28px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .labModes [aria-pressed="true"],
+  .testAP {
+    background: #061a2b;
+    color: #fff3d9;
+  }
+  #flows {
+    margin-top: 12px;
+  }
+  .mission {
+    display: grid;
+    grid-template-columns: 46% 54%;
+    background: #fffbf1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 44px #11384814;
+  }
+  .mission > div {
+    padding: clamp(20px, 3vw, 54px);
+    min-width: 0;
+  }
+  .score,
+  .statsAP,
+  .testAP,
+  .resultAP,
+  .versionCheck,
+  .score button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .score,
+  .statsAP {
+    justify-content: space-between;
+    font: 700 13px monospace;
+  }
+  .score {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .score button {
+    font: 700 13px PortfolioManrope;
+  }
+  .brief h3 {
+    font: 400 clamp(32px, 3.4vw, 67px)/1.1 APAnton;
+    text-transform: uppercase;
+    margin: 26px 0 10px;
+  }
+  .brief p {
+    line-height: 1.5;
+    font-size: 16px;
+  }
+  .brief label:not(.versionCheck) {
+    display: block;
+    margin-top: 24px;
+  }
+  .brief label b {
+    float: right;
+  }
+  .brief input[type="range"] {
+    width: 100%;
+    height: 28px;
+    accent-color: #b33b13;
+    margin: 9px 0;
+  }
+  .switchAP {
+    border: 1px solid #061a2b66;
+    margin: 10px 0;
+  }
+  .testAP {
+    margin-top: 16px;
+    background: #ad3913;
+  }
+  .testAP:hover {
+    background: #061a2b;
+    color: white;
+  }
+  .monitor {
+    background:
+      radial-gradient(#ffffff16 1px, transparent 1px) 0 0/16px 16px,
+      #061a2b;
+    color: #fff3d9;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 26px;
+    font: 600 15px monospace;
+  }
+  .monitor .score,
+  .statsAP {
+    color: #8de0ce;
+  }
+  .queueAP,
+  .versionsAP {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .versionsAP {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .queueAP > div,
+  .versionsAP > div {
+    background: #153949;
+    border: 1px solid #45626c;
+    padding: 14px 6px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .queueAP b,
+  .versionsAP strong {
+    display: block;
+    color: #ff996f;
+    margin-bottom: 6px;
+  }
+  .versionsAP strong {
+    font: 400 46px APAnton;
+    margin: 14px 0;
+  }
+  .statsAP {
+    margin-top: 24px;
+  }
+  .resultAP {
+    padding-top: 18px;
+    border-top: 1px solid #fff4;
+    font: 600 15px/1.5 PortfolioManrope;
+  }
+  .fundAP {
+    display: grid;
+    grid-template-columns: 58px 1fr 42px 60px;
+    gap: 9px;
+    align-items: center;
+    margin: 12px 0;
+  }
+  .fundAP div {
+    background: #164351;
+    border-radius: 6px;
+  }
+  .fundAP i {
+    height: 10px;
+    display: block;
+    border-radius: 6px;
+    transition: background 0.3s;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .playedAP :is(.queueAP, .versionsAP) > div,
+    .playedAP .fundAP {
+      animation: sendAP 0.55s both;
+    }
+  }
+  @media (max-width: 850px) {
+    .mission {
+      grid-template-columns: 100%;
+    }
+    .labModes button {
+      padding: 12px 10px;
+      font-size: 13px;
+    }
+    .monitor {
+      font-size: 13px;
+    }
+    .queueAP {
+      gap: 5px;
+    }
+    .brief label {
+      font-size: 14px;
+    }
+  }
+}
+@keyframes sendAP {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0.35;
+  }
+  50% {
+    background: #27695f;
+  }
+  100% {
+    opacity: 1;
+  }
+}

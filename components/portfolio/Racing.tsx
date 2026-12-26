@@ -18,6 +18,8 @@ import { labels } from "./world/map";
 import Playground from "./Playground";
 import "./racing.css";
 import Outside from "./Outside";
+import SkillGraphic from "./SkillGraphic";
+import { logos } from "./logos";
 
 const nav = [
   ["Work", "grid"],
@@ -187,10 +189,10 @@ export default function Racing({
           <div>
             <h2>How I got here</h2>
             <p>
-              I joined HUB as its first frontend engineer. Four years later,
-              I was leading six engineers on a platform that handled thousands
-              of trades a day. I still wrote code, tuned database queries and
-              led the response when something broke in production.
+              I joined HUB as its first frontend engineer. Four years later, I
+              was leading six engineers on a platform that handled thousands of
+              trades a day. I still wrote code, tuned database queries and led
+              the response when something broke in production.
             </p>
             <p>
               One of my favourite projects started with a sales problem.
@@ -297,6 +299,11 @@ export default function Racing({
                   onClick={() => setJob(job === i ? -1 : i)}
                 >
                   <span>
+                    <span
+                      className={"firm firm" + i}
+                      style={{ backgroundImage: "url(" + logos[i] + ")" }}
+                      aria-hidden="true"
+                    />
                     <small className="micro">{date}</small>
                     <strong>{labels.experience[i]}</strong>
                     <span className="jobTitle">{title}</span>
@@ -325,13 +332,19 @@ export default function Racing({
               </button>
             ))}
           </div>
-          <div key={skill}>
-            <h3>{skills[skill][1]}</h3>
-            <p>{skills[skill][2]}</p>
-            <button className="under" onClick={() => inspect(skills[skill][3])}>
-              See {projects[skills[skill][3]].name}
-              <ArrowUpRight />
-            </button>
+          <div key={skill} className="skillDuo">
+            <div>
+              <h3>{skills[skill][1]}</h3>
+              <p>{skills[skill][2]}</p>
+              <button
+                className="under"
+                onClick={() => inspect(skills[skill][3])}
+              >
+                See {projects[skills[skill][3]].name}
+                <ArrowUpRight />
+              </button>
+            </div>
+            <SkillGraphic index={skill} />
           </div>
         </section>
         <div id="lab" className="portfolio">

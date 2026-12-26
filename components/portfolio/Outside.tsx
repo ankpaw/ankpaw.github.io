@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Mountain, Route, CircleDot } from "lucide-react";
+import { ArrowRight, Route, CircleDot } from "lucide-react";
+import Journeys from "./Journeys";
 import HelmetScene from "./HelmetScene";
 
 const lines = [
   "M0 200H90Q120 200 120 170V96Q120 74 144 74H352Q380 74 380 102V285Q380 316 410 316H481Q506 316 506 291V220Q506 200 530 200H600",
   "M0 200Q44 199 64 266T195 325Q260 311 159 262T255 199Q338 190 254 147T332 91Q429 89 390 40L435 78Q469 91 497 156T600 200",
-  "M0 200L175 318L497 98L502 44L145 85L90 123L448 312L400 354L600 200",
+  "M144 281L449 105L520 128L458 146L143 103L80 149L147 177L458 280L143 281",
   "M0 200C200 -160 38 508 301 290S478 398 600 200",
 ];
 export default function Outside() {
@@ -13,8 +14,7 @@ export default function Outside() {
     path = useRef<SVGPathElement>(null),
     dot = useRef<SVGCircleElement>(null);
   const [color, choose] = useState(0),
-    [shot, play] = useState(0),
-    [route, reverse] = useState(false);
+    [shot, play] = useState(0);
   useEffect(() => {
     const section = root.current!,
       motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -51,14 +51,14 @@ export default function Outside() {
       window.removeEventListener("scroll", draw);
       window.removeEventListener("resize", draw);
     };
-  }, [route]);
+  }, []);
   function rally() {
     play((n) => n + 1);
     dot.current!.setAttribute("cx", "0");
     dot.current!.setAttribute("cy", "0");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       dot.current!.style.transform =
-        shot % 2 ? "translate(497px,98px)" : "translate(175px,318px)";
+        shot % 2 ? "translate(458px,146px)" : "translate(144px,281px)";
       return;
     }
     const line = path.current!,
@@ -106,39 +106,7 @@ export default function Outside() {
           <circle className="pinpoint" r="9" />
         </svg>
       </div>
-      <div className="chapter trail">
-        <div>
-          <span className="micro">
-            <Mountain />
-            01 / Trekking
-          </span>
-          <h2>On foot</h2>
-          <p>
-            The best part of a trek is reaching a ridge and finally seeing
-            what’s on the other side.
-          </p>
-          <button className="under" onClick={() => reverse(!route)}>
-            Switch trail <ArrowRight />
-          </button>
-        </div>
-        <svg viewBox="0 0 600 400" aria-label="Illustrated mountain trail">
-          {Array.from({ length: 17 }, (_, i) => (
-            <path
-              key={i}
-              className="contour"
-              transform={"translate(" + -i * 7 + " " + -i * 10 + ")"}
-              d="M-60 230 Q50 64 230 172 T510 207 T800 100V540H-60Z"
-            />
-          ))}
-          <g
-            transform={route ? "translate(600 0) scale(-1 1)" : undefined}
-            key={String(route)}
-          >
-            <path className="track" pathLength="1" d={lines[1]} />
-            <circle className="pinpoint" r="9" />
-          </g>
-        </svg>
-      </div>
+      <Journeys />
       <div className="chapter court">
         <div>
           <span className="micro">
@@ -147,11 +115,12 @@ export default function Outside() {
           </span>
           <h2>Off the glass</h2>
           <p>
-            I love that moment in padel when a shot looks lost, hits the back
-            glass and gives you another chance.
+            I picked up padel two years ago and fell in love with it. I’m an
+            average player, and the pro tour has probably missed its chance.
+            I’ll still say yes to another set.
           </p>
           <button className="under" onClick={rally}>
-            {shot ? "Replay rally" : "Watch the rally"} <ArrowRight />
+            {shot ? "Replay rally" : "Play a rally"} <ArrowRight />
           </button>
         </div>
         <svg
@@ -172,19 +141,54 @@ export default function Outside() {
             stroke="currentColor"
             strokeWidth="3"
           />
+          {[
+            [126, 108],
+            [126, 277],
+            [475, 111],
+            [475, 277],
+          ].map(([x, y], i) => (
+            <g key={i} transform={"translate(" + x + " " + y + ")"}>
+              <g className="player" style={{ animationDelay: i * 0.35 + "s" }}>
+                <circle
+                  r="17"
+                  stroke="#092838"
+                  strokeWidth="5"
+                  fill={i < 2 ? "#ff895a" : "#ffeac8"}
+                />
+                <path
+                  d={i < 2 ? "M9 9L24 21" : "M-9 9L-24 21"}
+                  stroke="#ffead2"
+                  strokeWidth="6"
+                />
+                <ellipse
+                  cx={i < 2 ? 26 : -26}
+                  cy="22"
+                  rx="8"
+                  ry="12"
+                  fill="#061a2b"
+                  stroke="#ffd99a"
+                  strokeWidth="2"
+                />
+              </g>
+            </g>
+          ))}
           <path ref={path} className="track" d={lines[2]} pathLength="1" />
           <circle ref={dot} className={shot ? "ball" : "pinpoint"} r="11" />
         </svg>
       </div>
+      <Journeys ride />
       <div className="rideScroll">
         <div className="chapter ride">
           <div>
             <span className="micro">
               <Route />
-              03 / Motorcycling
+              04 / Riding gear
             </span>
-            <h2>Two wheels</h2>
-            <p>Give me a winding road and a free morning.</p>
+            <h2>My helmet</h2>
+            <p>
+              I wear an MT helmet when I ride. This 3D design is my take on it.
+              Drag to spin it, lift the visor or try a new colour.
+            </p>
             <div className="swatches">
               {["Ember", "Glacier", "Citrus"].map((name, i) => (
                 <button
