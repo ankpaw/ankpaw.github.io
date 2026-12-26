@@ -348,7 +348,11 @@ export default function Racing({
           </div>
         </section>
         <div id="lab" className="portfolio">
-          <Playground key={lab.run} initial={lab.index} />
+          <Playground
+            key={lab.run}
+            initial={lab.index}
+            startGame={lab.run === 0}
+          />
         </div>
         <Outside />
         <section id="notes" className="reveal">

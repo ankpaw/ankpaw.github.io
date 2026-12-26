@@ -1,0 +1,542 @@
+.portfolio #playground {
+  .labModes {
+    margin-block: 18px;
+    flex-wrap: wrap;
+    border-radius: 22px;
+  }
+  .netGame {
+    --sea: #7ce0cb;
+    --ember: #ff966b;
+    --night: #071d2c;
+    background: var(--night);
+    color: #fff4da;
+    border-radius: 18px;
+    overflow: hidden;
+    font:
+      600 14px/1.45 PortfolioManrope,
+      sans-serif;
+    isolation: isolate;
+    user-select: none;
+  }
+  .netGame button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    font-size: 13px;
+    font-weight: 750;
+    color: inherit;
+    border: 1px solid #ffffff32;
+    border-radius: 9px;
+    padding: 8px 12px;
+    transition: background 0.2s;
+  }
+  .netGame button:hover,
+  .netGame button:focus-visible {
+    background: #245164;
+    color: white;
+    border-color: var(--sea);
+  }
+  .netGame button:focus-visible,
+  .netGame input:focus-visible {
+    outline: 3px solid var(--ember);
+    outline-offset: 2px;
+  }
+  .netGame button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .netGame button svg {
+    width: 16px;
+    height: 16px;
+  }
+  .ngHeader,
+  .ngActions,
+  .ngTop,
+  .ngMetrics,
+  .ngDetail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ngHeader,
+  .ngDetail {
+    justify-content: space-between;
+    padding: 18px 24px;
+  }
+  .ngHeader h3 {
+    font:
+      400 clamp(24px, 2.5vw, 42px)/1.15 APAnton,
+      sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: 4px 0 7px;
+    color: #fff3d9;
+  }
+  .ngHeader small,
+  .ngDetail b {
+    color: var(--sea);
+    font: 700 12px monospace;
+    letter-spacing: 0.1em;
+  }
+  .ngHeader {
+    color: #dae7e4;
+  }
+  .ngHeader .launchAP {
+    background: var(--ember);
+    color: var(--night);
+    padding-inline: 20px;
+  }
+  .ngHeader .launchAP:hover {
+    background: #ffbc91;
+    color: var(--night);
+  }
+  .ngHint,
+  .ngStatus {
+    padding: 12px 24px;
+    background: #143747;
+    color: #fff3d9;
+    font-size: 14px;
+  }
+  .ngTop,
+  .ngMetrics {
+    background: #102e40;
+    padding: 12px 24px;
+    border-block: 1px solid #ffffff20;
+  }
+  .ngTop .ngActions {
+    margin-left: auto;
+  }
+  .ngTop .ngChip {
+    touch-action: none;
+    cursor: grab;
+    background: #193e51;
+  }
+  .ngChip b {
+    font: 600 12px monospace;
+    color: var(--ember);
+  }
+  .ngChip svg {
+    color: var(--sea);
+  }
+  .ngBoard {
+    position: relative;
+    height: clamp(350px, 30vw, 460px);
+    background:
+      radial-gradient(#76bcce3d 1px, transparent 1px) center/18px 18px,
+      radial-gradient(ellipse at 50% 50%, #113549, transparent 75%);
+    container-type: inline-size;
+  }
+  .ngBoard .ngWires {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    stroke: #436677;
+    stroke-width: 2;
+  }
+  .ngWires .movingAP {
+    stroke: #3c938a;
+  }
+  .ngWires .hotAP {
+    stroke: #bd523c;
+  }
+  .ngWires .brokenAP {
+    stroke: #b67669;
+    stroke-dasharray: 5 6;
+  }
+  .ngWires .draftAP {
+    stroke: var(--ember);
+    stroke-dasharray: 6 6;
+  }
+  .ngWires .pulseAP {
+    stroke: var(--sea);
+    stroke-width: 4;
+    stroke-dasharray: 5 65;
+    animation: ngFlow 1s infinite linear;
+  }
+  .ngWires .hotAP .pulseAP {
+    stroke: #ff9263;
+  }
+  .quietAP .pulseAP {
+    animation-play-state: paused;
+  }
+  .ngUnit,
+  .ngBoard .ngSlot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: min(14%, 166px);
+    height: 88px;
+  }
+  .ngBoard .ngSlot {
+    display: grid;
+    place-items: center;
+    color: #48707c;
+    font: 600 19px monospace;
+  }
+  .ngBoard button.insertAP {
+    height: 40px;
+    border: 1px dashed var(--sea);
+    color: var(--sea);
+    font-size: 13px;
+    background: #0d3643;
+    width: max-content;
+  }
+  .ngUnit {
+    --tone: var(--sea);
+  }
+  .ngUnit.hotUnit {
+    --tone: var(--ember);
+  }
+  .ngUnit .ngFace {
+    width: 100%;
+    height: 100%;
+    background: #113747;
+    color: var(--tone);
+    box-shadow:
+      0 5px 0 #031726,
+      0 0 18px #10304180;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-color: #417180;
+    border-radius: 12px;
+    cursor: grab;
+    touch-action: none;
+    padding: 6px;
+  }
+  .ngUnit .ngFace strong {
+    color: white;
+    font-size: clamp(11px, 1.25cqw, 15px);
+  }
+  .ngUnit em {
+    font: 600 11px monospace;
+    color: #a6bec7;
+  }
+  .ngUnit small {
+    font: 600 clamp(10px, 1.1cqw, 13px) monospace;
+    color: var(--tone);
+  }
+  .ngUnit .ngFace svg {
+    width: 21px;
+    height: 21px;
+  }
+  .ngFace i {
+    width: 76%;
+    height: 4px;
+    border-radius: 5px;
+    background: #031b29;
+    overflow: hidden;
+  }
+  .ngFace i b {
+    display: block;
+    background: var(--tone);
+    height: 100%;
+    transition: width 0.3s;
+  }
+  .ngUnit.hotUnit .ngFace {
+    background: #522f2b;
+    border-color: var(--ember);
+  }
+  .ngUnit.pickedAP .ngFace {
+    outline: 2px solid var(--tone);
+    outline-offset: 3px;
+  }
+  .ngUnit.targetAP .ngFace,
+  .ngBoard .overAP {
+    box-shadow:
+      0 0 0 3px var(--sea),
+      0 0 23px #62ffe088;
+    border-radius: 12px;
+  }
+  .ngUnit .ngPort {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translate(50%, -50%);
+    border-radius: 50%;
+    background: var(--sea);
+    color: #071d2c;
+    min-height: 0;
+    width: 26px;
+    height: 26px;
+    border: 3px solid #0b2231;
+    touch-action: none;
+    padding: 0;
+    cursor: crosshair;
+  }
+  .ngGhost {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    background: #134254;
+    padding: 12px;
+    color: white;
+    border: 1px solid var(--sea);
+    border-radius: 9px;
+    display: flex;
+    gap: 6px;
+  }
+  .ngMetrics {
+    justify-content: space-between;
+    gap: 12px;
+    color: #bdd7da;
+    font-size: 12px;
+  }
+  .ngMetrics label {
+    flex: 1;
+    max-width: 32%;
+    min-width: 130px;
+  }
+  .ngMetrics input {
+    display: block;
+    width: 100%;
+    margin: 6px 0 0;
+    accent-color: var(--ember);
+    cursor: pointer;
+  }
+  .ngMetrics b {
+    display: block;
+    font: 700 19px monospace;
+    color: var(--sea);
+  }
+  .warnAP b,
+  .ngStatus.errAP {
+    color: #ffad84;
+  }
+  .ngStatus.errAP {
+    background: #3b2d2c;
+  }
+  .ngStatus.okAP {
+    color: var(--sea);
+  }
+  .ngDetail {
+    font-size: 13px;
+  }
+  .ngDetail .ngActions button {
+    font-size: 12px;
+  }
+  @container (max-width:699px) {
+    .ngBoard .ngUnit,
+    .ngBoard .ngSlot {
+      width: min(27%, 145px);
+      height: 83px;
+    }
+    .ngBoard .ngUnit .ngPort {
+      top: 100%;
+      right: 50%;
+      width: 28px;
+      height: 28px;
+    }
+    .ngBoard .ngUnit strong {
+      font-size: clamp(10px, 3.3cqw, 14px);
+    }
+    .ngBoard .ngUnit .ngFace {
+      padding: 4px 1px 10px;
+    }
+    .ngBoard button.insertAP {
+      width: max-content;
+      height: 36px;
+      padding: 6px;
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 880px) {
+    .ngHeader,
+    .ngTop,
+    .ngMetrics,
+    .ngDetail,
+    .ngHint,
+    .ngStatus {
+      padding: 14px;
+    }
+    .ngTop .ngActions {
+      margin: 0;
+    }
+    .ngTop,
+    .ngActions {
+      gap: 6px;
+    }
+    .ngTop button,
+    .ngActions button {
+      padding: 7px;
+      font-size: 12px;
+    }
+  }
+  .netGame:has(.ngBoard.verticalAP) .ngBoard {
+    height: 600px;
+  }
+  @media (max-width: 580px) {
+    .labModes {
+      width: 100%;
+      flex-wrap: nowrap;
+      gap: 0;
+    }
+    .labModes button {
+      flex: 1;
+      font-size: 12px;
+      padding: 10px 4px;
+    }
+    .ngMetrics label {
+      max-width: none;
+      min-width: 52%;
+    }
+    .ngMetrics button:last-child {
+      order: -1;
+    }
+    .ngMetrics button:first-child {
+      order: -2;
+    }
+    .ngMetrics label {
+      order: -2;
+    }
+    .ngMetrics b {
+      font-size: 15px;
+    }
+    .ngMetrics {
+      font-size: 11px;
+      gap: 8px;
+    }
+    .ngTop .ngChip {
+      flex: 1 0 42%;
+    }
+    .ngTop .ngActions {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .ngTop .ngActions button {
+      flex: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ngWires .pulseAP {
+      animation: none;
+    }
+  }
+}
+@keyframes ngFlow {
+  to {
+    stroke-dashoffset: -70;
+  }
+}
+.portfolio #playground {
+  .ngTrend,
+  .ngWeather {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 8px 24px;
+    background: #0d2839;
+  }
+  .ngTrend {
+    font: 600 12px monospace;
+    letter-spacing: 0.04em;
+  }
+  .ngTrend div {
+    display: flex;
+    gap: 3px;
+    flex: 1;
+    justify-content: flex-end;
+    height: 30px;
+    align-items: flex-end;
+    background: linear-gradient(transparent 95%, #325262 95%);
+  }
+  .ngTrend i {
+    width: calc((100% - 69px) / 24);
+    height: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .ngTrend i b {
+    background: var(--sea);
+  }
+  .ngTrend em {
+    background: var(--ember);
+  }
+  .ngTrend > b:nth-child(3) {
+    color: var(--sea);
+  }
+  .ngTrend > b:last-child {
+    color: var(--ember);
+  }
+  .ngWeather button {
+    flex-shrink: 0;
+  }
+  .ngWeather button[aria-pressed="true"] {
+    color: var(--ember);
+    border-color: currentColor;
+  }
+  .ngWeather .ngStatus {
+    flex: 1;
+    border-radius: 9px;
+    padding: 10px 14px;
+  }
+  .ngBoard.verticalAP {
+    height: 600px;
+  }
+  @media (max-width: 620px) {
+    .ngWeather {
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px;
+    }
+    .ngWeather .ngStatus {
+      flex-basis: 100%;
+    }
+    .ngTrend {
+      gap: 7px;
+      font-size: 10px;
+      padding: 8px 12px;
+    }
+  }
+}
+.portfolio #playground .netGame {
+  .ngHeader .launchAP:hover,
+  .ngHeader .launchAP:focus-visible {
+    background: #ffc898;
+    color: #071d2c;
+  }
+  .ngVerdict {
+    color: #ffbd91;
+    font-weight: 800;
+  }
+  .ngHeader > div:first-child {
+    flex: 1;
+    min-width: min(370px, 100%);
+  }
+  .ngUnit .ngFace:hover {
+    color: var(--tone);
+  }
+  @media (min-width: 900px) {
+    .ngBoard:not(.verticalAP) {
+      height: clamp(316px, 40svh, 420px);
+    }
+    .ngHeader,
+    .ngDetail {
+      padding-block: 12px;
+    }
+    .ngHeader h3 {
+      font-size: clamp(24px, 2.2vw, 36px);
+    }
+    .ngTop,
+    .ngMetrics {
+      padding-block: 8px;
+    }
+    .ngUnit {
+      height: 80px;
+    }
+    .ngDetail {
+      gap: 6px;
+    }
+    .ngDetail > .ngActions {
+      gap: 5px;
+    }
+    .ngActions button {
+      padding-inline: 9px;
+    }
+  }
+}
