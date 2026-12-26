@@ -284,17 +284,54 @@ export function finish() {
         290 + j * 23,
         938 - j * 14,
       );
-    g.translate(640, 452);
-    g.scale(side * 1.67, 1.74);
-    g.transform(1, -0.13 * side, -0.12, 1, 0, 0);
-    g.translate(-53, -27);
-    g.fillStyle = acid;
-    g.fill(
-      new Path2D(
-        "M0 50 44 4h14l-2 46H42l1-10H26L16 50zm36-21h8l1-10z M63 4h33c10 0 12 7 7 16l-4 7c-3 6-8 9-16 9H72l-1 14H59l2-26h24l5-8H62z",
-      ),
-      "evenodd",
+    // Mirrored shark follows the curve below the visor. Blue marks fluorescent ink.
+    function ink(path: string, fill: string, weight = 6) {
+      const shape = new Path2D(path);
+      g.strokeStyle = black;
+      g.lineWidth = weight;
+      g.lineJoin = "round";
+      g.stroke(shape);
+      g.fillStyle = fill;
+      g.fill(shape);
+    }
+    const lime = "#0000ff",
+      enamel = "#ff0000";
+    ink(
+      "M333 743 Q382 717 478 608 Q550 533 663 514 Q697 411 789 391 Q747 450 774 514 L920 566 L835 597 L910 632 Q830 627 747 707 Q604 886 403 811 L510 792 Q395 805 333 765Z",
+      lime,
+      18,
     );
+    ink("M410 803 Q550 789 679 644 Q741 601 705 681 Q621 833 410 803", black);
+    for (let j = 0; j < 11; j++) {
+      const x = 475 + 20 * j,
+        y = 791 - 6 * j - 0.83 * j * j;
+      poly(enamel, x, y, x + 20, y - 6 - 1.66 * j, x + 21, y + 20 + j);
+      const lower = 803 - 0.99 * j * j;
+      poly(enamel, x, lower, x + 17, lower - 2 * j, x + 2, lower - 10 - j);
+    }
+    ink("M507 679 Q567 574 691 557 Q623 572 601 643Z", enamel, 11);
+    ink("M535 663 Q540 608 584 616 L582 644Z", acid);
+    poly(black, 552, 653, 561, 618, 570, 648);
+    poly(black, 366, 751, 411, 735, 391, 752);
+    for (let j = 0; j < 3; j++) {
+      const x = 733 + 25 * j;
+      ink("M" + x + " 548 q33 40 -9 94 q22 -56 9 -94", black, 3);
+    }
+    g.translate(620, 340);
+    g.scale(side, 1);
+    g.rotate(-side * 0.27);
+    g.textAlign = "center";
+    g.font = "italic 900 83px sans-serif";
+    for (const [i, word] of ["SHARK", "DANGER"].entries()) {
+      g.lineWidth = 19;
+      g.strokeStyle = enamel;
+      g.strokeText(word, 0, i * 75);
+      g.lineWidth = 12;
+      g.strokeStyle = black;
+      g.strokeText(word, 0, i * 75);
+      g.fillStyle = acid;
+      g.fillText(word, 0, i * 75);
+    }
     g.restore();
   }
   g.fillStyle = acid;
@@ -387,12 +424,13 @@ function accelerated(
  out vec4 frag;
  void main(){
  vec3 f=texture(lights,uv.xy).rgb;
- vec2 mask=texture(art,uv.zw).rg;
+ vec3 mask=texture(art,uv.zw).rgb;
  vec3 color=vec3(f.r*.55+mask.r*.48-.045);
  if(mat==1) color=vec3(.86,.95,1.12)*f.g;
  if(mat==2) color=vec3(.02+f.r*.16);
  if(mat==3) color=vec3(f.b);
  if(mat==4||mat==0) color=mix(color,paint*(.77+.5*f.r),mat==4?1.:mask.g);
+ if(mat==0) color=mix(color,vec3(.89,1.,.035)*(.77+.5*f.r),mask.b);
  frag=vec4(color,1.);
  }`,
   );
@@ -517,7 +555,11 @@ function fallback(
                 ((p[a + 5] * k + p[b + 5] * l + p[c + 5] * m) * 2047) | 0,
               ty = ((p[a + 6] * k + p[b + 6] * l + p[c + 6] * m) * 1023) | 0;
             const o = (ty * 2048 + tx) * 4;
-            if (mat === 4 || art[o + 1] > 128) {
+            if (mat === 0 && art[o + 2] > 128) {
+              g = 196 + f * 0.5;
+              r = 0.89 * g;
+              blue = 0.035 * g;
+            } else if (mat === 4 || art[o + 1] > 128) {
               const t = 0.77 + f / 510;
               r = paint[0] * t;
               g = paint[1] * t;

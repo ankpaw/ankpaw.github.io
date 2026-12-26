@@ -645,34 +645,66 @@
   }
 }
 .race.routes {
-  .postcard {
-    margin: 0;
-    transform: rotate(2deg);
-    padding: 13px;
-    background: #fffaf0;
-    box-shadow:
-      0 16px 32px #0a1b3026,
-      0 0 0 1px #061a2b19;
-    color: #061a2b;
-    animation: ap-rise 0.65s both;
+  .fieldTitle {
+    padding: 6vw var(--pad);
+    background: #061a2b;
   }
-  .postcard svg {
-    width: 100%;
+  .fieldTitle h2 {
+    font-size: clamp(64px, 13vw, 240px);
+    margin: 0.14em 0 0;
+  }
+  .field {
+    grid-template-columns: 36% 58%;
+    min-height: auto;
+  }
+  .field h2 {
+    font-size: clamp(46px, 6vw, 112px);
+  }
+  .print,
+  .gearPrint {
     display: block;
-    clip-path: none;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    aspect-ratio: 3/2;
+    height: auto;
   }
-  .postcard figcaption {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    padding: 15px 4px 3px;
-    font-size: clamp(12px, 1vw, 18px);
+  .print img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .postcard strong {
-    font: 400 clamp(21px, 2.2vw, 36px) APAnton;
-    text-transform: uppercase;
+  @media (prefers-reduced-motion: no-preference) {
+    .print img {
+      animation: revealPrint 0.48s ease-out;
+    }
+  }
+  .court {
+    grid-template-columns: 58% 36%;
+  }
+  .court .print {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .court .places [aria-pressed="true"] {
+    background: #ffefd5;
+    color: #071d2d;
+  }
+  .gearPrint {
+    max-width: 55svh;
+    margin: 1.5rem 0;
+  }
+  .ride {
+    padding-block: 4svh;
+    height: auto;
+    min-height: 100svh;
+  }
+  .ride h2 {
+    font-size: clamp(44px, 5vw, 90px);
+  }
+  .ride p {
+    font-size: clamp(16px, 1.25vw, 21px);
   }
   .places {
     display: flex;
@@ -693,43 +725,50 @@
   .bikePoster {
     background: #fac785;
   }
-  .bikePoster .postcard {
-    transform: rotate(-2deg);
-  }
-  .ride {
-    height: auto;
-    min-height: 100svh;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .player {
-      animation: readyAP 2.4s ease-in-out infinite alternate;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .postcard,
-    .trail .track {
-      animation: none;
-    }
-  }
+
   @media (max-width: 700px) {
-    .rideScroll {
-      min-height: 1020px;
+    .field,
+    .court {
+      grid-template-columns: 100%;
+      gap: 30px;
+    }
+    .field h2 {
+      font-size: 13vw;
+    }
+    .court .print {
+      grid-row: auto;
     }
     .places button {
       padding: 10px 13px;
       font-size: 13px;
     }
-    .postcard {
-      padding: 8px;
+    .rideScroll {
+      height: auto;
+      min-height: 0;
     }
-    .postcard figcaption {
-      padding: 10px 2px 3px;
+    .ride {
+      position: relative;
+      padding-block: 55px 95px;
+    }
+    .gearPrint {
+      max-width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rideScroll {
+      height: auto;
+      min-height: 0;
     }
   }
 }
-@keyframes readyAP {
+@keyframes revealPrint {
+  from {
+    opacity: 0.25;
+    clip-path: inset(0 8% 0 0);
+  }
   to {
-    transform: translateY(-14px) rotate(25deg);
+    opacity: 1;
+    clip-path: inset(0);
   }
 }
 .portfolio #playground {
