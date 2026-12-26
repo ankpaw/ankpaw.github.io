@@ -24,20 +24,21 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Ankit Pawar — Full Stack Developer",
+    default: "Ankit Pawar — Principal Software Engineer | Full Stack Developer",
     template: "%s | Ankit Pawar",
   },
   description:
-    "Ankit Pawar, Principal Software Engineer at OSTTRA. Explore full stack fintech projects, AI tools and interactive architecture simulations.",
+    "Principal Software Engineer at OSTTRA with 8+ years in software. See how I led a six-engineer trading team and built an AI demo builder for sales teams.",
   metadataBase: new URL("https://ankpaw.vercel.app"),
   openGraph: {
     type: "website",
+    images: [{ url: "/portfolio/routes.webp", alt: "A hiker looking out over a mountain trail at sunrise" }],
     locale: "en_US",
     url: "https://ankpaw.vercel.app",
     siteName: "Ankit Pawar",
-    title: "Ankit Pawar — Full Stack Developer",
+    title: "Ankit Pawar — Principal Software Engineer | Full Stack Developer",
     description:
-      "Ankit Pawar, Principal Software Engineer at OSTTRA. Explore full stack fintech projects, AI tools and interactive architecture simulations.",
+      "Principal Software Engineer at OSTTRA with 8+ years in software. See how I led a six-engineer trading team and built an AI demo builder for sales teams.",
   },
   icons: {
     icon: "/portfolio/mark.svg",

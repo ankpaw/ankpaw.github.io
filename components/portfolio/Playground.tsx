@@ -35,8 +35,9 @@ export default function Playground({ initial }: { initial: number }) {
         Architecture playground<span>.</span>
       </h2>
       <p>
-        Trace a request through the stack. These simulations use sample data and
-        run entirely in your browser.
+        Pick a project and run the flow. Then switch on a failure to see where
+        the system catches it. These simplified examples use sample data in your
+        browser.
       </p>
       <div id="flows" role="group" aria-label="Choose a project">
         {flows.map((_, i) => (

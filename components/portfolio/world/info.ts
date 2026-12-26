@@ -2,13 +2,13 @@ export const jobs = [
   [
     "Principal Software Engineer",
     "Nov 2026 – Present",
-    "I work at OSTTRA in Gurugram. My focus is full stack engineering for financial products, application architecture and AI tooling.",
+    "I build financial software across the stack. My work spans the APIs that move financial data, the interfaces people use to review it and AI tools for developers.",
     "Financial software · Architecture",
   ],
   [
-    "Lead Software Engineer",
+    "Senior Software Engineer → Lead Software Engineer",
     "Aug 2022 – Nov 2026",
-    "I joined as the first frontend engineer and became lead in December 2024. I led six engineers on Trade Connect, optimized PostgreSQL queries and managed container deployments. I also built NAV oversight workflows, reporting tools and Stage.",
+    "As HUB’s first frontend engineer, I set coding and testing standards. In December 2024 I became a lead. I led six engineers on Trade Connect and stayed hands-on with PostgreSQL performance, container deployments and production incidents.",
     "React · PostgreSQL · Docker · MCP",
   ],
   [
@@ -18,9 +18,9 @@ export const jobs = [
     "Ruby on Rails · Jenkins",
   ],
   [
-    "Frontend Team Lead",
+    "Senior Software Developer → Frontend Team Lead",
     "Nov 2020 – Feb 2022",
-    "I joined as a senior developer and moved into the team lead role in July 2021. I led the Next.js migration and helped launch a COVID care service in Bengaluru and Mumbai.",
+    "I became frontend lead in July 2021. I led the migration to Next.js, which lifted click-through rates by 2%, and helped launch a COVID care service in Bengaluru and Mumbai.",
     "React · Next.js · Healthcare",
   ],
   [
@@ -40,19 +40,19 @@ export const skills = [
   [
     "Frontend engineering",
     "React · TypeScript · Next.js · Angular · Module Federation",
-    "I build interfaces that teams can ship independently. At HUB I developed a component library used by at least five product teams.",
+    "I built shared controls that teams could try in Storybook and install in their own applications.",
     4,
   ],
   [
     "Backend engineering",
     "Node.js · Java · C# · ASP.NET · REST · WebSockets",
-    "My work ranges from streaming app-generation progress to pushing real-time trading updates to the browser.",
+    "For Trade Connect, we pushed trade updates to the browser over WebSockets. With Stage, I used a one-way event stream so users could follow a build in progress.",
     3,
   ],
   [
     "Data and reporting",
     "PostgreSQL · T-SQL · Data pipelines · Power BI",
-    "I work on the path from ingestion and validation to the numbers reviewers use for sign-off.",
+    "I built workflows that help fund teams compare reported values with expected figures and investigate discrepancies.",
     2,
   ],
   [
@@ -64,7 +64,7 @@ export const skills = [
   [
     "AI developer tools",
     "MCP · Generative AI · Custom agents · bolt.diy",
-    "I built a component discovery server to give coding assistants context about existing components and their inputs.",
+    "I gave AI coding assistants a way to search our design system and check which inputs a component accepts before generating code.",
     5,
   ],
   [

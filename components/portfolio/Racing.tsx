@@ -27,6 +27,8 @@ const nav = [
   ["Contact", "connect"],
 ];
 
+// Preserve project IDs shared by the playground, village and skill links.
+const caseOrder = [3, 0, 1, 2, 4, 5];
 const types = [
   "AI tooling",
   "Investment data",
@@ -56,6 +58,7 @@ export default function Racing({
     detail = useRef<HTMLDialogElement>(null),
     hero = useRef<HTMLElement>(null);
   const project = projects[work];
+  const position = caseOrder.indexOf(work);
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) =>
@@ -130,19 +133,20 @@ export default function Racing({
         <div className="entry">
           <div className="micro">
             <span className="slashes" />
-            Full Stack Developer
+            Full Stack Developer · Fintech
           </div>
           <h1>
             <span>Ankit</span> <span>Pawar</span>
           </h1>
+          <p className="byline">Principal Software Engineer at OSTTRA</p>
           <a className="mainbtn" href="#grid">
-            Explore work <ArrowDown />
+            View projects <ArrowDown />
           </a>
         </div>
         <div className="telemetry">
           <a href="#outside" className="micro">
             <Mountain size={20} />
-            Beyond the screen <ArrowDown size={15} />
+            Life outside work <ArrowDown size={15} />
           </a>
           <span className="micro">
             <MapPin size={16} />
@@ -157,15 +161,18 @@ export default function Racing({
             <X />
           </button>
         </div>
-        {[...nav, ["Writing", "notes"], ["3D World", "world"]].map(
-          ([name, id], i) => (
-            <a key={id} href={"#" + id} onClick={() => menu.current?.close()}>
-              <small className="micro">{num(i)}</small>
-              {name}
-              <ArrowUpRight />
-            </a>
-          ),
-        )}
+        {[
+          ...nav,
+          ["Skills", "stack"],
+          ["Writing", "notes"],
+          ["3D World", "world"],
+        ].map(([name, id], i) => (
+          <a key={id} href={"#" + id} onClick={() => menu.current?.close()}>
+            <small className="micro">{num(i)}</small>
+            {name}
+            <ArrowUpRight />
+          </a>
+        ))}
         <a href="/Ankit-Pawar.pdf" target="_blank" rel="noreferrer">
           Résumé
           <ArrowUpRight />
@@ -175,41 +182,54 @@ export default function Racing({
         <section className="intro reveal">
           <div className="micro">
             <span className="slashes" />
-            01 / At work
+            8+ years in software
           </div>
           <div>
-            <h2>From UI to API</h2>
+            <h2>How I got here</h2>
             <p>
-              I’m a Principal Software Engineer at OSTTRA. I work across the
-              stack, from the APIs that move financial data to the screens where
-              people check it. At HUB, I also built a tool that lets sales teams
-              create demo apps in plain English.
+              I joined HUB as its first frontend engineer. Four years later,
+              I was leading six engineers on a platform that handled thousands
+              of trades a day. I still wrote code, tuned database queries and
+              led the response when something broke in production.
+            </p>
+            <p>
+              One of my favourite projects started with a sales problem.
+              Customers wanted to see their own workflows in a demo. I built
+              Stage so the sales team could describe a workflow in plain English
+              and get a working app to show them.
             </p>
             <a href="#career" className="under">
-              My career <ArrowDown />
+              Career timeline <ArrowDown />
             </a>
           </div>
         </section>
         <section id="grid" className="reveal">
           <div className="row">
             <h2>Selected work</h2>
-            <div className="micro">01 — 06</div>
+            <div className="micro">HUB · 2022 – 2026</div>
           </div>
           <div className="lineup">
-            {projects.map((p, i) => (
-              <button key={p.name} onClick={() => inspect(i)}>
-                <small className="micro">{num(i)}</small>
-                <strong>{p.name}</strong>
-                <span className="micro">{types[i]}</span>
-                <ArrowUpRight />
-              </button>
-            ))}
+            {caseOrder.map((i, rank) => {
+              const p = projects[i];
+              return (
+                <button key={p.name} onClick={() => inspect(i)}>
+                  <small className="micro">{num(rank)}</small>
+                  <div>
+                    <strong>{p.name}</strong>
+                    <p>{p.description}</p>
+                  </div>
+                  <span className="micro">{types[i]}</span>
+                  <ArrowUpRight />
+                </button>
+              );
+            })}
           </div>
         </section>
         <dialog ref={detail} aria-label="Project case study" className="study">
           <div className="row">
             <div className="micro">
-              <span className="slashes" /> {num(work)} / 06 · {types[work]}
+              <span className="slashes" /> HUB · {num(position)} / 06 ·{" "}
+              {types[work]}
             </div>
             <button
               onClick={() => detail.current?.close()}
@@ -221,8 +241,11 @@ export default function Racing({
           <div key={work}>
             <h2>{project.name}</h2>
             <b>{project.tech}</b>
+            <h3>The challenge</h3>
             <p>{project.problem}</p>
+            <h3>My contribution</h3>
             <p>{project.role}</p>
+            <h3>What changed</h3>
             <p>{project.result}</p>
           </div>
           <div className="row">
@@ -235,14 +258,16 @@ export default function Racing({
                   detail.current?.close();
                 }}
               >
-                Run simulation <ArrowDown />
+                See how it works <ArrowDown />
               </a>
             ) : (
               <span />
             )}
             <button
               className="under"
-              onClick={() => inspect((work + 1) % projects.length)}
+              onClick={() =>
+                inspect(caseOrder[(position + 1) % caseOrder.length])
+              }
             >
               Next project <ArrowRight />
             </button>
@@ -252,7 +277,7 @@ export default function Racing({
           <div>
             <div className="micro">
               <span className="slashes" />
-              2017 — Today
+              2017 — Present
             </div>
             <h2>Career</h2>
             <a
@@ -274,12 +299,12 @@ export default function Racing({
                   <span>
                     <small className="micro">{date}</small>
                     <strong>{labels.experience[i]}</strong>
+                    <span className="jobTitle">{title}</span>
                   </span>
                   {job === i ? <Minus /> : <Plus />}
                 </button>
                 {job === i && (
                   <div>
-                    <b>{title}</b>
                     <p>{description}</p>
                   </div>
                 )}
@@ -288,7 +313,7 @@ export default function Racing({
           </div>
         </section>
         <section id="stack" className="reveal">
-          <h2>My stack</h2>
+          <h2>Skills in practice</h2>
           <div className="choices">
             {skills.map(([name], i) => (
               <button
@@ -304,7 +329,7 @@ export default function Racing({
             <h3>{skills[skill][1]}</h3>
             <p>{skills[skill][2]}</p>
             <button className="under" onClick={() => inspect(skills[skill][3])}>
-              Inside {projects[skills[skill][3]].name}
+              See {projects[skills[skill][3]].name}
               <ArrowUpRight />
             </button>
           </div>
@@ -332,15 +357,20 @@ export default function Racing({
         </section>
         <a className="worldlink" href="#world">
           <Box />
-          <span>Explore my 3D world</span>
+          <span>Explore my portfolio in 3D</span>
           <ArrowUpRight />
         </a>
       </main>
       <footer id="connect">
         <div className="micro">
           <span className="slashes" />
-          Contact
+          Get in touch
         </div>
+        <p className="invite">
+          I’m especially interested in financial systems and AI tools for
+          developers. If you’re building either, I’d love to hear about the
+          hardest problem your team is working on.
+        </p>
         <a href="mailto:iamankitpawar@gmail.com" className="end">
           Let’s talk
           <ArrowUpRight />

@@ -78,15 +78,12 @@ export default function Outside() {
     <div id="outside" ref={root}>
       <div className="chapter traceCode">
         <div>
-          <span className="micro">02 / Beyond the screen</span>
-          <h2>
-            One line.
-            <br />
-            Two worlds.
-          </h2>
+          <span className="micro">Life outside work</span>
+          <h2>After hours</h2>
           <p>
-            At work I trace requests through a system. Away from my desk, I
-            follow trails, chase a padel ball and take my motorcycle out.
+            I spend my workday following data from a screen to a database and
+            back. On weekends, I’d rather follow a trail, a ball or a winding
+            road.
           </p>
         </div>
         <svg
@@ -117,7 +114,8 @@ export default function Outside() {
           </span>
           <h2>On foot</h2>
           <p>
-            My favourite kind of progress bar is a ridgeline getting closer.
+            The best part of a trek is reaching a ridge and finally seeing
+            what’s on the other side.
           </p>
           <button className="under" onClick={() => reverse(!route)}>
             Switch trail <ArrowRight />
@@ -149,10 +147,11 @@ export default function Outside() {
           </span>
           <h2>Off the glass</h2>
           <p>
-            Four walls, two pairs and a ball that can come back from behind you.
+            I love that moment in padel when a shot looks lost, hits the back
+            glass and gives you another chance.
           </p>
           <button className="under" onClick={rally}>
-            {shot ? "Replay rally" : "Play a rally"} <ArrowRight />
+            {shot ? "Replay rally" : "Watch the rally"} <ArrowRight />
           </button>
         </div>
         <svg

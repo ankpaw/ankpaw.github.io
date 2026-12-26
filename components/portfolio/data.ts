@@ -1,65 +1,69 @@
 export const projects = [
   {
     name: "Stage",
-    description: "A demo app builder for people who don’t write code.",
+    description:
+      "Sales teams can turn a plain-English brief into a working customer demo.",
     tech: "bolt.diy · Node.js · Docker · MCP",
     problem:
-      "A sales conversation often needs a working example of a specific customer workflow. Building a new application for every demo takes engineering time.",
-    role: "I customized bolt.diy so non-technical teammates can describe an app in plain language. The generator can look up shared components through MCP, stream progress back to the browser and launch a containerized preview.",
+      "A prospect wants to see how their team would review a fund. A generic demo misses the details, and a custom app takes engineering time.",
+    role: "I adapted bolt.diy to generate an app from a written brief. I connected the generator to our component library, streamed progress to the browser and ran each preview in a Docker container.",
     result:
-      "The person preparing the demo can try the app, describe changes and show the result to a potential customer.",
+      "The person running the demo can try the workflow and ask for changes in plain English, right down to adding a filter for funds that need review.",
   },
   {
     name: "Performance Reporting",
-    description: "Review investment performance and track report sign-offs.",
-    tech: "Reporting · Data grids · APIs",
+    description:
+      "Reviewers can trace a portfolio return back to its records before signing off.",
+    tech: "React · AG Grid · REST APIs",
     problem:
-      "A reviewer needs to move from a portfolio return to the supporting records and know which report version they are reviewing.",
-    role: "I built workflows for filtering data, inspecting report details and signing off on reports. Server-side queries bring the relevant records into the grid, and report history keeps prior versions accessible.",
+      "Before approving a report, a reviewer needs to answer two questions. Which records explain this return? Which version am I approving?",
+    role: "I built the report history, drill-down views and approval flow. I used server-side filtering so the grid could request just the records a reviewer wanted to inspect.",
     result:
-      "Reviewers can investigate a number and check its sign-off history in the same application.",
+      "Reviewers can investigate a figure, compare report versions and check prior approvals without leaving the reporting tool.",
   },
   {
     name: "NAV Oversight",
-    description: "Investigate differences in net asset value before sign-off.",
-    tech: "Fintech · Data validation · Workflows",
+    description:
+      "Fund teams can spot differences in net asset value and investigate the figures behind them.",
+    tech: "Fund data · Validation · Exception review",
     problem:
-      "Fund operations teams need to see where a reported net asset value differs from expectations and which figures require review.",
-    role: "I built NAV oversight workflows and helped onboard customers with different fund data and review requirements.",
+      "When a fund’s reported net asset value (NAV) differs from what the team expects, reviewers need to find the source of the discrepancy before signing off.",
+    role: "I built the screens that flag discrepancies and show the underlying figures. I also helped onboard customers whose funds had different data formats and review requirements.",
     result:
-      "Teams can focus on discrepancies and inspect the figures behind each exception.",
+      "Reviewers can start with the exceptions, open a fund and inspect the numbers that triggered the flag.",
   },
   {
     name: "Trade Connect",
-    description: "Real-time trading with UI updates under 200 ms.",
-    tech: "React · WebSockets · Testing",
+    description:
+      "I led six engineers on a trading platform with live screen updates in under 200 ms.",
+    tech: "React · WebSockets · Automated testing",
     problem:
-      "Traders needed to follow thousands of trades a day. A page refresh would interrupt their work, and even a short delay could leave the screen behind the market.",
-    role: "I led six engineers building a React trading interface. We used WebSockets to push changes to the browser as they happened. I also established the frontend testing standards for the product.",
+      "Traders were tracking thousands of trades a day. They needed to see status changes as they happened without refreshing the page and losing their place.",
+    role: "I led a team of six engineers building the trading interface. We used WebSockets to push changes to React as they arrived. I set testing standards so the team could check that new releases preserved those live updates.",
     result:
-      "UI updates took less than 200 ms, and automated tests covered 80% of the application.",
+      "The interface updated in under 200 milliseconds. Automated tests covered 80% of the application.",
   },
   {
     name: "HUB Design System",
     description:
-      "A shared component library used by at least five product teams.",
+      "At least five teams adopted the library and cut UI development effort per feature by 35%.",
     tech: "Material UI · Storybook · npm",
     problem:
-      "As product teams shipped independently, each team had to decide how to build familiar controls and keep them consistent across products.",
-    role: "I built a library on top of Material UI, documented the components in Storybook, and published them as an internal npm package. Teams could inspect a working component before adding it to a feature.",
+      "Several teams were building similar controls for different products. Each team had to decide how a control should look and behave.",
+    role: "I built a shared library on top of Material UI and published it as an internal npm package. I documented the controls in Storybook so engineers could try them before writing code.",
     result:
-      "At least five teams adopted the library. Reusing components reduced UI development effort per feature by 35%.",
+      "At least five product teams adopted the library. Reusing the controls reduced UI development effort per feature by 35%.",
   },
   {
     name: "Component MCP",
     description:
-      "Helping AI coding tools find and reuse existing UI components.",
-    tech: "MCP · Developer tools · AI",
+      "Coding assistants can find the same UI components our engineers use.",
+    tech: "Model Context Protocol (MCP) · AI developer tools",
     problem:
-      "A component library only saves time when engineers can find what they need. Coding assistants face the same problem when they lack context about internal packages.",
-    role: "I built a Model Context Protocol server for the HUB component library. It gives coding assistants a way to discover the components that are already available and use them when generating interfaces.",
+      "Our engineers could browse the design system in Storybook. An AI coding assistant had no equivalent way to check which controls existed or what inputs they accepted.",
+    role: "I built a Model Context Protocol server that lets an assistant search the internal library and fetch the definitions of matching components.",
     result:
-      "Engineers can look up components from their coding workflow, making it easier for new team members to follow the same UI conventions.",
+      "When an engineer asks for a filterable table, the assistant can look up the existing grid and filter controls before it generates the screen.",
   },
 ];
 export const flows = [

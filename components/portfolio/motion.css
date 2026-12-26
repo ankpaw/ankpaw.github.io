@@ -426,3 +426,62 @@
     stroke-dashoffset: 1;
   }
 }
+
+.race.routes {
+  .byline {
+    font-size: clamp(15px, 1.35vw, 24px);
+    line-height: 1.35;
+    margin: 0 0 1.2em;
+    text-shadow: 0 1px 6px #041728;
+    font-weight: 800;
+  }
+  h1 {
+    margin-bottom: 0.15em;
+  }
+  .intro p + p {
+    margin-top: 0.9em;
+  }
+  .lineup p,
+  .jobTitle {
+    display: block;
+    color: #e1e6e3;
+    font-size: clamp(15px, 1.18vw, 21px);
+    line-height: 1.5;
+    max-width: 55ch;
+    margin-top: 8px;
+    padding-right: 1.25em;
+  }
+  .study h3 {
+    font-size: 18px;
+    margin-top: 1.2em;
+  }
+  .study p {
+    margin: 5px 0 16px;
+    color: #e1e6e3;
+  }
+  .invite {
+    max-width: 50ch;
+    font-size: clamp(18px, 1.6vw, 28px);
+    margin-top: 1.4em;
+  }
+  @media (max-width: 650px) {
+    .lineup strong {
+      font-size: clamp(21px, 6.3vw, 38px);
+    }
+    .lineup p {
+      padding-right: 8px;
+    }
+    .study h2 {
+      font-size: min(10vw, 52px);
+    }
+    .study .row:last-child {
+      flex-wrap: wrap;
+    }
+    .byline {
+      font-size: clamp(13px, 3.8vw, 18px);
+    }
+    #stack .under {
+      max-width: 100%;
+    }
+  }
+}
